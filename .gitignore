@@ -10,3 +10,5 @@ docs/
 # local-only manuals
 AGENTS.md
 CLAUDE.md
+_bin/
+opencode.json

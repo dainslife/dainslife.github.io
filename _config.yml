@@ -32,6 +32,7 @@ exclude:
   - README.md
   - AGENTS.md
   - CLAUDE.md
+  - opencode.json
   - Gemfile
   - Gemfile.lock
   - vendor
