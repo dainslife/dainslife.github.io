@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+{% if page.front and lang == "ko" %}<meta name="google-site-verification" content="-FtSraCHSkRXBLOBnyqOy_M6UJ55c9SabvptOR0qaJY">{% endif %}
 {%- if page.description -%}{%- assign desc = page.description -%}{%- elsif page.key == 'slop' -%}{%- assign desc = t.slop_dek -%}{%- elsif page.key == 'apps' -%}{%- assign desc = t.apps_dek -%}{%- else -%}{%- assign desc = t.news_dek -%}{%- endif -%}
 {% seo title=false %}
 <title>{% if page.title and page.front != true %}{{ page.title | strip_html }} · dainslife{% else %}dainslife{% endif %}</title>
