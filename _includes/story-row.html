@@ -1,0 +1,14 @@
+{%- comment -%} One story as a ruled row. Digests keep their item list; everything else shows title + description. {%- endcomment -%}
+{%- if include.d.type == 'digest' -%}{% include digest-row.html d=include.d %}{%- else -%}
+{%- include story-head.html d=include.d -%}
+{%- assign dwd = include.d.date | date: "%w" | plus: 0 -%}
+<li class="row{% if include.d.type == 'op-ed' %} row--op{% endif %}">
+  <p class="row-date"><a href="{{ include.d.url | relative_url }}"><b>{{ include.d.date | date: "%m.%d" }}</b><span>{{ include.d.date | date: "%Y" }} · {{ t.weekdays[dwd] }}</span></a></p>
+  <div class="row-body">
+    <p class="kicker kicker--plain">{{ sh_label }}</p>
+    <h3 class="hed hed--m"><a href="{{ include.d.url | relative_url }}">{{ sh_head }}</a></h3>
+    {% if sh_dek != "" %}<p class="row-dek">{{ sh_dek }}</p>{% endif %}
+  </div>
+  <p class="row-count"></p>
+</li>
+{%- endif -%}

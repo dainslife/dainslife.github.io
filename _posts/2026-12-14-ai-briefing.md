@@ -3,6 +3,7 @@ layout: post
 title: "AI 뉴스 다이제스트 — 2026-12-14"
 date: 2026-12-14 09:00:00 +09:00
 lang: ko
+type: digest
 ---
 
 ## 1. 모델 릴리즈

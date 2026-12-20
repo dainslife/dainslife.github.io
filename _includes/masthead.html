@@ -4,10 +4,9 @@
 {%- endcomment -%}
 {%- include alts.html -%}
 {%- assign cur = page.section | default: layout.section -%}
-{%- if page.collection -%}{%- if page.category == 'human-slop' -%}{%- assign cur = 'slop' -%}{%- else -%}{%- assign cur = 'news' -%}{%- endif -%}{%- endif -%}
+{%- if page.collection -%}{%- if page.type == 'op-ed' -%}{%- assign cur = 'slop' -%}{%- elsif page.type == 'guide' -%}{%- assign cur = 'apps' -%}{%- else -%}{%- assign cur = 'news' -%}{%- endif -%}{%- endif -%}
 {%- assign now = site.time -%}
 {%- assign wd = now | date: "%w" | plus: 0 -%}
-{%- assign issue_no = digests.size | append: "" -%}
 <header class="mast{% if page.front %} mast--front{% endif %}">
   <div class="mast-util">
     <span class="mast-date">{{ now | date: "%Y.%m.%d" }} ({{ t.weekdays[wd] }})</span>
@@ -36,7 +35,7 @@
   <div class="dateline">
     <span>{{ now | date: t.date_long }}</span>
     <span>{{ t.edition }}</span>
-    <span>{{ t.issue | replace: "%n", issue_no }}</span>
+    <span>{{ t.city }}</span>
   </div>
   {%- endif %}
 </header>

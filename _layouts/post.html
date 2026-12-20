@@ -2,18 +2,22 @@
 layout: default
 ---
 {%- include ctx.html -%}
-{%- assign is_op = false -%}{%- if page.category == 'human-slop' -%}{%- assign is_op = true -%}{%- endif -%}
-{%- unless is_op -%}{%- include extract.html src=content -%}{%- endunless -%}
-<article class="article{% if is_op %} article--op{% endif %}">
+{%- assign ty = page.type | default: 'article' -%}
+{%- if ty == 'digest' -%}{%- include extract.html src=content -%}{%- endif -%}
+{%- if ty == 'op-ed' -%}{%- assign sec_url = t.slop -%}{%- assign sec_name = t.n_slop -%}{%- assign ty_label = t.k_opinion -%}
+{%- elsif ty == 'guide' -%}{%- assign sec_url = t.apps -%}{%- assign sec_name = t.n_apps -%}{%- assign ty_label = t.k_guide -%}
+{%- elsif ty == 'digest' -%}{%- assign sec_url = t.news -%}{%- assign sec_name = t.n_news -%}{%- assign ty_label = t.k_digest -%}
+{%- elsif ty == 'cluster' -%}{%- assign sec_url = t.news -%}{%- assign sec_name = t.n_news -%}{%- assign ty_label = t.k_cluster -%}
+{%- else -%}{%- assign sec_url = t.news -%}{%- assign sec_name = t.n_news -%}{%- assign ty_label = t.k_article -%}{%- endif -%}
+<article class="article article--{{ ty }}">
   <header class="art-head">
-    {%- if is_op %}
-    <p class="kicker"><a href="{{ t.slop | relative_url }}">{{ t.n_slop }}</a> <span>{{ t.k_opinion }}</span></p>
-    <h1 class="hed hed--art">{{ page.title }}</h1>
-    {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
-    {%- else %}
-    <p class="kicker"><a href="{{ t.news | relative_url }}">{{ t.n_news }}</a> <span>{{ t.k_digest }}</span></p>
+    <p class="kicker"><a href="{{ sec_url | relative_url }}">{{ sec_name }}</a> <span>{{ ty_label }}{% if ty == 'guide' and page.project %} · {{ page.project }}{% endif %}</span></p>
+    {%- if ty == 'digest' %}
     <h1 class="hed hed--art">{{ page.date | date: t.date_long }}{% assign hm = page.date | date: "%H%M" %}{% if hm != "0900" %} <span class="hm">{{ page.date | date: "%H:%M" }}</span>{% endif %}</h1>
     <p class="dek">{% assign shown = 0 %}{% for k in x_hots %}{% if k == "1" %}{% if shown > 0 %} · {% endif %}{{ x_heads[forloop.index0] }}{% assign shown = shown | plus: 1 %}{% if shown == 3 %}{% break %}{% endif %}{% endif %}{% endfor %}{% if shown == 0 %}{{ x_heads[0] }}{% endif %}</p>
+    {%- else %}
+    <h1 class="hed hed--art">{{ page.title }}</h1>
+    {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
     {%- endif %}
     <p class="byline"><span>dainslife</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d %H:%M" }} KST</time></p>
   </header>
@@ -23,12 +27,24 @@ layout: default
 {{ content }}
     </div>
     <aside class="rail">
-      {%- if is_op %}
+      {%- if ty == 'op-ed' %}
       <section class="rail-box">
         <h2 class="label">{{ t.n_slop }}</h2>
         <p class="fine fine--l">{{ t.slop_dek }}</p>
       </section>
+      {%- elsif ty == 'guide' %}
+        {%- assign app = make | where: "name", page.project | first -%}
+        {%- if app %}
+      <section class="rail-box">
+        <h2 class="label">{{ t.k_project }}</h2>
+        <p class="app-name"><a href="{{ app.url }}">{{ app.name }}</a></p>
+        <p class="ver">{{ app.version }}</p>
+        <p class="fine fine--l">{{ app.blurb }}</p>
+        {% if app.install %}<p class="install"><code>{{ app.install }}</code></p>{% endif %}
+      </section>
+        {%- endif %}
       {%- else %}
+        {%- if ty == 'digest' %}
       <section class="rail-box">
         <h2 class="label">{{ t.k_in_issue }}</h2>
         <ol class="toc">
@@ -41,25 +57,26 @@ layout: default
         {%- endfor %}
         </ol>
       </section>
-      {%- assign mytags = ptags[page.path] -%}
-      {%- if mytags %}
+        {%- endif %}
+        {%- assign mytags = ptags[page.path] | default: page.tags -%}
+        {%- if mytags and mytags.size > 0 %}
       <section class="rail-box">
         <h2 class="label">{{ t.k_tags_in }}</h2>
         <p class="taglist">{% for tg in mytags %}<a href="{{ t.tag_base | append: tg | append: '/' | relative_url }}">{{ tagdata[tg].label | default: tg }}</a>{% endfor %}</p>
       </section>
-      {%- endif %}
+        {%- endif %}
       <section class="rail-box rail-box--mkt">
         {% include index-table.html limit=5 %}
       </section>
-      {%- endif %}
-      {%- assign pos = -1 -%}
-      {%- for d in digests -%}{%- if d.url == page.url -%}{%- assign pos = forloop.index0 -%}{%- endif -%}{%- endfor -%}
-      {%- if pos >= 0 -%}
-        {%- assign newer_i = pos | minus: 1 -%}{%- assign older_i = pos | plus: 1 %}
-      <nav class="rail-box pager" aria-label="Issues">
-        {% if newer_i >= 0 %}{% assign nd = digests[newer_i] %}<a href="{{ nd.url | relative_url }}"><span>{{ t.k_newer }}</span>{{ nd.date | date: "%Y.%m.%d" }}</a>{% endif %}
-        {% if older_i < digests.size %}{% assign od = digests[older_i] %}<a href="{{ od.url | relative_url }}"><span>{{ t.k_older }}</span>{{ od.date | date: "%Y.%m.%d" }}</a>{% endif %}
+        {%- assign pos = -1 -%}
+        {%- for d in stories -%}{%- if d.url == page.url -%}{%- assign pos = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+        {%- if pos >= 0 -%}
+          {%- assign newer_i = pos | minus: 1 -%}{%- assign older_i = pos | plus: 1 %}
+      <nav class="rail-box pager" aria-label="Stories">
+        {% if newer_i >= 0 %}{% assign nd = stories[newer_i] %}<a href="{{ nd.url | relative_url }}"><span>{{ t.k_newer }}</span>{{ nd.date | date: "%Y.%m.%d" }}</a>{% endif %}
+        {% if older_i < stories.size %}{% assign od = stories[older_i] %}<a href="{{ od.url | relative_url }}"><span>{{ t.k_older }}</span>{{ od.date | date: "%Y.%m.%d" }}</a>{% endif %}
       </nav>
+        {%- endif %}
       {%- endif %}
     </aside>
   </div>

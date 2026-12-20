@@ -6,11 +6,10 @@ section: tags
 <header class="sec-head">
   <p class="kicker"><a href="{{ t.tags | relative_url }}">{{ t.tag_kicker }}</a></p>
   <h1 class="sec-title">{{ page.tag_label | default: page.tag }}</h1>
-  <p class="sec-dek">{{ t.count_posts | replace: "%n", page.tag_count }}</p>
 </header>
 <ul class="rows">
-{%- for d in digests -%}
+{%- for d in stories -%}
   {%- assign tl = ptags[d.path] -%}
-  {%- if tl contains page.tag -%}{% include digest-row.html d=d %}{%- endif -%}
+  {%- if tl contains page.tag or d.tags contains page.tag -%}{% include story-row.html d=d %}{%- endif -%}
 {%- endfor %}
 </ul>

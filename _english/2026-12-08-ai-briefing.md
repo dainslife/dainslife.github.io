@@ -5,6 +5,7 @@ title: "AI News Digest — 2026-12-08"
 date: 2026-12-08 09:00:00 +09:00
 permalink: /ai-news/en/2026-12-08/
 description: "Google's Nano Banana 3 image model and Meta's Muse Ember 1.1 price cuts lead a day of new releases and coding-agent ecosystem updates."
+type: digest
 ---
 
 ## 1. Model Releases

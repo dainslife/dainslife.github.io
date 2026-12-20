@@ -14,7 +14,7 @@ lang: en
   <title type="text">dainslife — AI News</title>
   <subtitle>News on AI models, pricing and coding agents, with source links.</subtitle>
 {%- assign docs0 = site.english | sort: 'date' | reverse %}
-{%- assign docs = docs0 | where_exp: "d", "d.category != 'human-slop'" %}
+{%- assign docs = docs0 | where_exp: "d", "d.type != 'op-ed'" | where_exp: "d", "d.type != 'guide'" %}
 {%- for post in docs limit: 30 %}
   <entry xml:lang="en">
     <title type="text">{{ post.title | xml_escape }}</title>

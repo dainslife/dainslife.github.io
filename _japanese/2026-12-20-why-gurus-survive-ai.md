@@ -4,7 +4,7 @@ lang: ja
 title: "なぜAIの時代になっても「グル」は消えないのか"
 date: 2026-12-20 22:55:00 +09:00
 permalink: /ai-news/ja/human-slop/why-gurus-survive-ai/
-category: human-slop
+type: op-ed
 topic: counterpoints
 description: "知識が最も安くなった時代に、なぜグルは増えたのか。ラッダイト・グルとフリーメイソン・グルは同じことをそれぞれの陣営から言い、確信を売っている。"
 ---

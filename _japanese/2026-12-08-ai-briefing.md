@@ -5,6 +5,7 @@ title: "AIニュースダイジェスト — 2026-12-08"
 date: 2026-12-08 09:00:00 +09:00
 permalink: /ai-news/ja/2026-12-08/
 description: "Googleの画像モデルNano Banana 3とMeta Muse Ember 1.1の値下げが、新リリースとコーディングエージェント生態系の話題を引っ張った一日。"
+type: digest
 ---
 
 ## 1. モデルリリース

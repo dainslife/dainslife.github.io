@@ -30,6 +30,8 @@ defaults:
     values: { layout: post, lang: ja }
 exclude:
   - README.md
+  - AGENTS.md
+  - CLAUDE.md
   - Gemfile
   - Gemfile.lock
   - vendor

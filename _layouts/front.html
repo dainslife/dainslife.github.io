@@ -2,49 +2,80 @@
 layout: default
 ---
 {%- include ctx.html -%}
-{%- assign latest = digests.first -%}
-{%- include extract.html src=latest.content -%}
-{%- comment -%} Two secondary stories: the next 🔥 items, topped up with the next items in order. {%- endcomment -%}
-{%- assign sec = "," -%}{%- assign nsec = 0 -%}
-{%- for k in x_hots -%}{%- assign i = forloop.index0 -%}{%- if k == "1" and i != x_lead and nsec < 2 -%}{%- assign sec = sec | append: i | append: "," -%}{%- assign nsec = nsec | plus: 1 -%}{%- endif -%}{%- endfor -%}
-{%- for k in x_hots -%}{%- assign i = forloop.index0 -%}{%- assign key = "," | append: i | append: "," -%}{%- if i != x_lead and nsec < 2 -%}{%- unless sec contains key -%}{%- assign sec = sec | append: i | append: "," -%}{%- assign nsec = nsec | plus: 1 -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
-{%- assign sec_idx = sec | split: "," -%}
-{%- assign lwd = latest.date | date: "%w" | plus: 0 -%}
+{%- comment -%}
+  Front page. The newest story is the lead.
+  - Lead is an article/cluster: its title + description; the next two stories are the seconds; the next nine fill 요약.
+  - Lead is a legacy digest: its 🔥 item leads, two more items are the seconds, the rest fill 요약.
+{%- endcomment -%}
+{%- assign lead = stories.first -%}
+{%- include story-head.html d=lead -%}
+{%- assign lead_head = sh_head -%}{%- assign lead_dek = sh_dek -%}{%- assign lead_n = sh_n -%}{%- assign lead_digest = sh_digest -%}{%- assign lead_label = sh_label -%}
+{%- assign lwd = lead.date | date: "%w" | plus: 0 -%}
+{%- if lead_digest -%}
+  {%- assign sec = "," -%}{%- assign nsec = 0 -%}
+  {%- for k in x_hots -%}{%- assign i = forloop.index0 -%}{%- if k == "1" and i != x_lead and nsec < 2 -%}{%- assign sec = sec | append: i | append: "," -%}{%- assign nsec = nsec | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- for k in x_hots -%}{%- assign i = forloop.index0 -%}{%- assign key = "," | append: i | append: "," -%}{%- if i != x_lead and nsec < 2 -%}{%- unless sec contains key -%}{%- assign sec = sec | append: i | append: "," -%}{%- assign nsec = nsec | plus: 1 -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
+  {%- assign sec_idx = sec | split: "," -%}
+  {%- assign band_off = 1 -%}
+{%- else -%}
+  {%- assign band_off = 12 -%}
+{%- endif -%}
 
 <div class="front">
   <section class="f-lead" aria-labelledby="lead-hed">
-    <p class="kicker"><a href="{{ t.news | relative_url }}">{{ t.n_news }}</a> <span>{{ latest.date | date: "%Y.%m.%d" }} ({{ t.weekdays[lwd] }})</span></p>
-    <h2 class="hed hed--xl" id="lead-hed"><a href="{{ latest.url | relative_url }}">{{ x_heads[x_lead] }}</a></h2>
-    {% if x_deks[x_lead] != "" %}<p class="dek">{{ x_deks[x_lead] }}</p>{% endif %}
+    <p class="kicker"><a href="{{ t.news | relative_url }}">{{ t.n_news }}</a> <span>{{ lead_label }} · {{ lead.date | date: "%Y.%m.%d" }} ({{ t.weekdays[lwd] }})</span></p>
+    <h2 class="hed hed--xl" id="lead-hed"><a href="{{ lead.url | relative_url }}">{{ lead_head }}</a></h2>
+    {% if lead_dek != "" %}<p class="dek">{{ lead_dek }}</p>{% endif %}
     <div class="f-second">
-    {%- for s in sec_idx -%}{%- if s == "" -%}{%- continue -%}{%- endif -%}{%- assign n = s | plus: 0 %}
+    {%- if lead_digest -%}
+      {%- for s in sec_idx -%}{%- if s == "" -%}{%- continue -%}{%- endif -%}{%- assign n = s | plus: 0 %}
       <article>
-        <h3 class="hed hed--m"><a href="{{ latest.url | relative_url }}">{{ x_heads[n] }}</a></h3>
+        <h3 class="hed hed--m"><a href="{{ lead.url | relative_url }}">{{ x_heads[n] }}</a></h3>
         {% if x_deks[n] != "" %}<p>{{ x_deks[n] | truncate: 130 }}</p>{% endif %}
       </article>
-    {%- endfor %}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for s in stories offset: 1 limit: 2 -%}{%- include story-head.html d=s %}
+      <article>
+        <h3 class="hed hed--m"><a href="{{ s.url | relative_url }}">{{ sh_head }}</a></h3>
+        {% if sh_dek != "" %}<p>{{ sh_dek | truncate: 130 }}</p>{% endif %}
+      </article>
+      {%- endfor -%}
+    {%- endif %}
     </div>
-    <p class="more"><a href="{{ latest.url | relative_url }}">{{ t.k_more }} <span aria-hidden="true">→</span></a><span class="m">{{ x_count }}{{ t.k_items }}</span></p>
+    <p class="more"><a href="{{ lead.url | relative_url }}">{{ t.k_more }} <span aria-hidden="true">→</span></a>{% if lead_digest %}<span class="m">{{ lead_n }}{{ t.k_items }}</span>{% endif %}</p>
   </section>
 
   <section class="f-brief" aria-labelledby="brief-h">
     <h2 class="label" id="brief-h">{{ t.k_brief }}</h2>
+    {%- if lead_digest %}
+    {%- include extract.html src=lead.content %}
     <ul class="brief">
     {%- assign shown = 0 -%}
     {%- for h in x_heads -%}
       {%- assign i = forloop.index0 -%}{%- assign key = "," | append: i | append: "," -%}
       {%- if i == x_lead or sec contains key -%}{%- continue -%}{%- endif -%}
       {%- assign shown = shown | plus: 1 -%}{%- if shown > 9 -%}{%- break -%}{%- endif %}
-      <li><a href="{{ latest.url | relative_url }}">{{ h }}</a></li>
+      <li><a href="{{ lead.url | relative_url }}">{{ h }}</a></li>
     {%- endfor %}
     </ul>
-    {%- if shown < 7 and digests.size > 1 -%}
-      {%- assign prev = digests[1] -%}{%- assign room = 8 | minus: shown -%}
-      {%- include extract.html src=prev.content -%}{%- assign pwd = prev.date | date: "%w" | plus: 0 %}
+    {%- if shown < 7 and stories.size > 1 -%}
+      {%- assign prev = stories[1] -%}{%- assign room = 8 | minus: shown -%}{%- assign pwd = prev.date | date: "%w" | plus: 0 %}
     <p class="brief-sub">{{ prev.date | date: "%m.%d" }} ({{ t.weekdays[pwd] }})</p>
+      {%- if prev.type == 'digest' -%}{%- include extract.html src=prev.content %}
     <ul class="brief">
     {%- for h in x_heads limit: room %}
       <li><a href="{{ prev.url | relative_url }}">{{ h }}</a></li>
+    {%- endfor %}
+    </ul>
+      {%- else %}
+    <ul class="brief"><li><a href="{{ prev.url | relative_url }}">{{ prev.title }}</a></li></ul>
+      {%- endif -%}
+    {%- endif -%}
+    {%- else %}
+    <ul class="brief">
+    {%- for s in stories offset: 3 limit: 9 -%}{%- include story-head.html d=s %}
+      <li><a href="{{ s.url | relative_url }}">{{ sh_head }}</a></li>
     {%- endfor %}
     </ul>
     {%- endif %}
@@ -67,21 +98,24 @@ layout: default
   </aside>
 </div>
 
+{%- assign band = stories | slice: band_off, 8 -%}
+{%- if band.size > 0 %}
 <section class="band" aria-labelledby="prev-h">
-  <h2 class="label label--band" id="prev-h"><a href="{{ t.archive | relative_url }}">{{ t.k_prev }}</a></h2>
+  <h2 class="label label--band" id="prev-h"><a href="{{ t.news | relative_url }}">{{ t.k_prev }}</a></h2>
   <ul class="issues">
-  {%- for d in digests offset: 1 limit: 8 -%}
-    {%- include extract.html src=d.content -%}
+  {%- for d in band -%}
+    {%- include story-head.html d=d -%}
     {%- assign dwd = d.date | date: "%w" | plus: 0 -%}{%- assign hm = d.date | date: "%H%M" %}
     <li>
-      <p class="issue-date"><b>{{ d.date | date: "%m.%d" }}</b> {{ t.weekdays[dwd] }}{% if hm != "0900" %} {{ d.date | date: "%H:%M" }}{% endif %}</p>
-      <h3 class="hed hed--s"><a href="{{ d.url | relative_url }}">{{ x_heads[x_lead] }}</a></h3>
-      <p class="m">{{ x_count }}{{ t.k_items }}</p>
+      <p class="issue-date"><b>{{ d.date | date: "%m.%d" }}</b> {{ t.weekdays[dwd] }}{% if sh_digest and hm != "0900" %} {{ d.date | date: "%H:%M" }}{% endif %}</p>
+      <h3 class="hed hed--s"><a href="{{ d.url | relative_url }}">{{ sh_head }}</a></h3>
+      <p class="m">{% if sh_digest %}{{ sh_n }}{{ t.k_items }}{% else %}{{ sh_label }}{% endif %}</p>
     </li>
   {%- endfor %}
   </ul>
   <p class="more"><a href="{{ t.news | relative_url }}">{{ t.k_all_digests }} <span aria-hidden="true">→</span></a></p>
 </section>
+{%- endif %}
 
 <section class="band" aria-labelledby="apps-h">
   <h2 class="label label--band" id="apps-h"><a href="{{ t.apps | relative_url }}">{{ t.k_apps }}</a></h2>

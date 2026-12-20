@@ -3,7 +3,7 @@ layout: post
 title: "왜 인공지능의 시대에도 구루는 사라지지 않는가"
 date: 2026-12-20 22:55:00 +09:00
 permalink: /ai-news/human-slop/why-gurus-survive-ai/
-category: human-slop
+type: op-ed
 topic: counterpoints
 lang: ko
 description: "지식이 가장 싼 시대에 왜 구루는 더 많아졌나. 러다이트 구루와 프리메이슨 구루는 같은 말을 각자의 진영에서 하고, 확신을 판다."

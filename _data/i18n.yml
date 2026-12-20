@@ -1,5 +1,15 @@
 # Every screen string, three languages. Keys are shared; templates read t = site.data.i18n[lang].
 ko:
+  k_article: 기사
+  k_cluster: 종합
+  k_guide: 가이드
+  k_guides: 가이드
+  k_project: 프로젝트
+  k_article: 기사
+  k_cluster: 종합
+  k_guide: 가이드
+  k_guides: 가이드
+  k_project: 프로젝트
   locale: ko-KR
   date_long: "%Y년 %-m월 %-d일"
   home: /
@@ -27,18 +37,18 @@ ko:
   k_index: 모델 지수
   k_index_note: "Artificial Analysis 지수 기준 상위 10개. 가격은 입출력 혼합, 100만 토큰당 달러."
   k_index_cols: [순위, 모델, 지수, 가격, 점당]
-  k_prev: 지난 호
+  k_prev: 지난 뉴스
   k_apps: 만드는 것
   k_digest: 다이제스트
-  k_more: 전문 보기
+  k_more: 기사 보기
   k_read: 읽기
   k_items: 건
-  k_all_digests: 모든 다이제스트
+  k_all_digests: 뉴스 전체
   k_all_apps: 전체 목록
   k_in_issue: 이 호의 기사
   k_tags_in: 이 호의 태그
-  k_newer: 다음 호
-  k_older: 이전 호
+  k_newer: 다음
+  k_older: 이전
   k_translations: 다른 언어
   slop_dek: 주제와 입장은 사람이 정하고, 문장은 AI가 씁니다.
   news_dek: AI 모델, 가격, 코딩 에이전트 뉴스. 출처 링크 포함.
@@ -52,6 +62,11 @@ ko:
   updated: 갱신
   foot: 발행 dainslife · 서울
 en:
+  k_article: Article
+  k_cluster: In depth
+  k_guide: Guide
+  k_guides: Guides
+  k_project: Project
   locale: en-US
   date_long: "%B %-d, %Y"
   home: /en/
@@ -79,13 +94,13 @@ en:
   k_index: Model index
   k_index_note: "Top 10 by the Artificial Analysis index. Price is blended input/output, US$ per million tokens."
   k_index_cols: ["#", Model, Index, Price, Per pt]
-  k_prev: Previous issues
+  k_prev: Earlier
   k_apps: Things I make
   k_digest: Digest
-  k_more: Full digest
+  k_more: Read
   k_read: Read
   k_items: " items"
-  k_all_digests: All digests
+  k_all_digests: All news
   k_all_apps: Full list
   k_in_issue: In this issue
   k_tags_in: Tags in this issue
@@ -104,6 +119,11 @@ en:
   updated: Updated
   foot: Published by dainslife · Seoul
 ja:
+  k_article: 記事
+  k_cluster: 総合
+  k_guide: ガイド
+  k_guides: ガイド
+  k_project: プロジェクト
   locale: ja-JP
   date_long: "%Y年%-m月%-d日"
   home: /ja/
@@ -131,18 +151,18 @@ ja:
   k_index: モデル指数
   k_index_note: "Artificial Analysis指数の上位10件。価格は入出力の混合、100万トークンあたりの米ドル。"
   k_index_cols: [順位, モデル, 指数, 価格, 1点当たり]
-  k_prev: 過去の号
+  k_prev: 過去のニュース
   k_apps: 作っているもの
   k_digest: ダイジェスト
-  k_more: 全文を読む
+  k_more: 記事を読む
   k_read: 読む
   k_items: 件
-  k_all_digests: すべてのダイジェスト
+  k_all_digests: ニュース一覧
   k_all_apps: 一覧
   k_in_issue: この号の記事
   k_tags_in: この号のタグ
-  k_newer: 次の号
-  k_older: 前の号
+  k_newer: 次
+  k_older: 前
   k_translations: 他の言語
   slop_dek: テーマと立場は人が決め、文章はAIが書きます。
   news_dek: AIモデル、料金、コーディングエージェントのニュース。出典リンク付き。

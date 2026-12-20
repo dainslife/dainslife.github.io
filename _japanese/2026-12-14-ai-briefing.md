@@ -5,6 +5,7 @@ title: "AIニュースダイジェスト — 2026-12-14"
 date: 2026-12-14 09:00:00 +09:00
 permalink: /ai-news/ja/2026-12-14/
 description: "DeepSeekがV4.1 Flashを更新しBaiduがUnlimited-SVGを公開、OpenAIはSkydiveを発表、漏えいしたAPIキーが$40の請求につながった。"
+type: digest
 ---
 
 ## 1. モデルリリース

@@ -14,6 +14,10 @@ title: "Things I make"
     <p class="app-blurb">{{ a.blurb }}</p>
     {% if a.note %}<p class="fine">{{ a.note }}</p>{% endif %}
     {% if a.install %}<p class="install"><span>{{ t.apps_install }}</span><code>{{ a.install }}</code></p>{% endif %}
+    {%- assign gs = guides | where: "project", a.name -%}
+    {%- if gs.size > 0 %}
+    <ul class="guides">{% for g in gs %}<li><span class="kicker kicker--plain">{{ t.k_guide }}</span><a href="{{ g.url | relative_url }}">{{ g.title }}</a></li>{% endfor %}</ul>
+    {%- endif %}
   </li>
 {%- endfor %}
 </ul>

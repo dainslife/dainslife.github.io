@@ -14,5 +14,7 @@
   {%- assign docs = site.posts -%}
   {%- assign ptags = site.data['post-tags'] -%}{%- assign tagdata = site.data.tags -%}{%- assign make = site.data.make -%}
 {%- endif -%}
-{%- assign digests = docs | where_exp: "d", "d.category != 'human-slop'" -%}
-{%- assign slops = docs | where_exp: "d", "d.category == 'human-slop'" -%}
+{%- comment -%} stories = the news cluster (article, cluster, legacy digest). op-ed and guide live in their own sections. {%- endcomment -%}
+{%- assign stories = docs | where_exp: "d", "d.type != 'op-ed'" | where_exp: "d", "d.type != 'guide'" -%}
+{%- assign slops = docs | where: "type", "op-ed" -%}
+{%- assign guides = docs | where: "type", "guide" -%}

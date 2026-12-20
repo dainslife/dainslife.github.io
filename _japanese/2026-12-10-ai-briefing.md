@@ -5,6 +5,7 @@ title: "AIニュースダイジェスト — 2026-12-10"
 date: 2026-12-10 09:00:00 +09:00
 permalink: /ai-news/ja/2026-12-10/
 description: "Microsoftが独自の新AIモデルを公開し、Google・MS・xAIが政府の事前審査に合意。リリースとコーディングエージェントのニュースが詰まった号。"
+type: digest
 ---
 
 ## 1. モデルリリース

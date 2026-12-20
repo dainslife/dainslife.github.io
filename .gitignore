@@ -6,3 +6,7 @@ vendor/
 Gemfile.lock
 .DS_Store
 docs/
+
+# local-only manuals
+AGENTS.md
+CLAUDE.md

@@ -5,6 +5,7 @@ title: "AIニュースダイジェスト — 2026-12-12"
 date: 2026-12-12 09:00:00 +09:00
 permalink: /ai-news/ja/2026-12-12/
 description: "KakaoとGoogleが新モデルを発表、AppleがSiriのAI利用上限を削減、PostHogがMCPサーバーの脆弱性から始まった侵害を説明。"
+type: digest
 ---
 
 ## 1. モデルリリース

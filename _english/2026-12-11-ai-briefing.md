@@ -5,6 +5,7 @@ title: "AI News Digest — 2026-12-11"
 date: 2026-12-11 09:00:00 +09:00
 permalink: /ai-news/en/2026-12-11/
 description: "OpenAI launches GPT-6.3 Astra and retires older models, while new coding-agent tools and organize-gui notes round out the issue."
+type: digest
 ---
 
 ## 1. Model Releases

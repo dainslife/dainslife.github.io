@@ -5,6 +5,7 @@ title: "AIニュースダイジェスト — 2026-12-09"
 date: 2026-12-09 09:00:00 +09:00
 permalink: /ai-news/ja/2026-12-09/
 description: "Meta Muse Ember 1.1の正式発表とOpenRouter「State of AI 2026」が中心。ローカルLLMの実験記事も取り上げる。"
+type: digest
 ---
 
 ## 1. モデルリリース

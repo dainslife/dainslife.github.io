@@ -5,6 +5,7 @@ title: "AI News Digest — 2026-12-12"
 date: 2026-12-12 09:00:00 +09:00
 permalink: /ai-news/en/2026-12-12/
 description: "Kakao and Google unveil new models, Apple cuts Siri AI limits, and PostHog recounts an MCP server breach."
+type: digest
 ---
 
 ## 1. Model Releases

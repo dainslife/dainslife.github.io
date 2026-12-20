@@ -19,9 +19,11 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
+      - run: python3 scripts/check.py
       - run: bundle exec jekyll build --strict_front_matter --future
         env:
           JEKYLL_ENV: production
+      - run: python3 scripts/check.py --site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

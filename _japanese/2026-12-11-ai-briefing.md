@@ -5,6 +5,7 @@ title: "AIニュースダイジェスト — 2026-12-11"
 date: 2026-12-11 09:00:00 +09:00
 permalink: /ai-news/ja/2026-12-11/
 description: "OpenAIがGPT-6.3 Astraを公開し旧モデルを退役させる一方、新しいコーディングエージェントツールやorganize-gui関連の話題も並んだ。"
+type: digest
 ---
 
 ## 1. モデルリリース

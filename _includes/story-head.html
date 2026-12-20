@@ -1,0 +1,11 @@
+{%- comment -%}
+  The headline any story shows in lists. In: include.d. Out: sh_head, sh_dek, sh_n (items, digests only), sh_digest, sh_label.
+  Articles use their own title/description; a legacy digest lends its lead item.
+{%- endcomment -%}
+{%- if include.d.type == 'digest' -%}
+  {%- include extract.html src=include.d.content -%}
+  {%- assign sh_head = x_heads[x_lead] -%}{%- assign sh_dek = x_deks[x_lead] -%}{%- assign sh_n = x_count -%}{%- assign sh_digest = true -%}{%- assign sh_label = t.k_digest -%}
+{%- else -%}
+  {%- assign sh_head = include.d.title -%}{%- assign sh_dek = include.d.description | default: "" -%}{%- assign sh_n = 0 -%}{%- assign sh_digest = false -%}
+  {%- if include.d.type == 'cluster' -%}{%- assign sh_label = t.k_cluster -%}{%- elsif include.d.type == 'guide' -%}{%- assign sh_label = t.k_guide -%}{%- elsif include.d.type == 'op-ed' -%}{%- assign sh_label = t.k_opinion -%}{%- else -%}{%- assign sh_label = t.k_article -%}{%- endif -%}
+{%- endif -%}

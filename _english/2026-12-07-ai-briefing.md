@@ -5,6 +5,7 @@ title: "AI News Digest — 2026-12-07"
 date: 2026-12-07 09:00:00 +09:00
 permalink: /ai-news/en/2026-12-07/
 description: "Cohere's new speech-to-text models headline a day of Gemini API price increases, agent interoperability efforts, and post-quantum cryptography moves."
+type: digest
 ---
 
 ## 1. Model Releases

@@ -5,6 +5,7 @@ title: "AI News Digest — 2026-12-10"
 date: 2026-12-10 09:00:00 +09:00
 permalink: /ai-news/en/2026-12-10/
 description: "Microsoft unveils its own new AI models and Google, MS, and xAI agree to pre-release government review in a packed issue of releases and coding-agent news."
+type: digest
 ---
 
 ## 1. Model Releases

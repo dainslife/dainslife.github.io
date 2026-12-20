@@ -14,7 +14,7 @@ lang: ko
   <title type="text">dainslife — AI 뉴스</title>
   <subtitle>AI 모델, 가격, 코딩 에이전트 뉴스. 출처 링크 포함.</subtitle>
 {%- assign docs0 = site.posts | sort: 'date' | reverse %}
-{%- assign docs = docs0 | where_exp: "d", "d.category != 'human-slop'" %}
+{%- assign docs = docs0 | where_exp: "d", "d.type != 'op-ed'" | where_exp: "d", "d.type != 'guide'" %}
 {%- for post in docs limit: 30 %}
   <entry xml:lang="ko">
     <title type="text">{{ post.title | xml_escape }}</title>

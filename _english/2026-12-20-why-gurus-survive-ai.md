@@ -4,7 +4,7 @@ lang: en
 title: "Why the Gurus Haven’t Disappeared in the Age of AI"
 date: 2026-12-20 22:55:00 +09:00
 permalink: /ai-news/en/human-slop/why-gurus-survive-ai/
-category: human-slop
+type: op-ed
 topic: counterpoints
 description: "In an age when knowledge is cheapest, why have the gurus multiplied? Luddite gurus and Freemason gurus say the same thing from opposite camps: they sell certainty."
 ---
