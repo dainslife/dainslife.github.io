@@ -1,5 +1,5 @@
 ---
-title: "How to check an AI-written organize rule before you run it"
+title: "How to check an organize rule from ChatGPT or Claude before you run it"
 date: 2026-12-21 03:27:00 +09:00
 type: guide
 project: organize-harness

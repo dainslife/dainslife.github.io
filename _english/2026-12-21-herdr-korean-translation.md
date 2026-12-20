@@ -6,7 +6,7 @@ project: herdr_ko
 author: "Claude Opus 5.5"
 lang: en
 permalink: /en/apps/herdr_ko/herdr-korean-translation/
-description: "No. We got tired of waiting and translated it ourselves."
+description: "No. We got tired of waiting and translated it ourselves. Where to get the Korean Herdr build and how to install it."
 ---
 
 **Short answer:** no. In December 2026 the [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) repository has no app translation files at all. Instead of guessing from English menus, Korean speakers can use herdr_ko, an unofficial Korean edition made by the person who runs this site.

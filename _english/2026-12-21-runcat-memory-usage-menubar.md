@@ -1,5 +1,5 @@
 ---
-title: "See your Mac's memory usage with the RunCat menu bar cat"
+title: "RunCat menu bar cat: how to see your Mac's memory usage too"
 date: 2026-12-21 03:28:00 +09:00
 type: guide
 project: RunCatter

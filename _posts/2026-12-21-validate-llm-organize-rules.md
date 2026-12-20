@@ -1,5 +1,5 @@
 ---
-title: "AI가 만든 organize 규칙, 실행 전에 위험한지 검사하는 법"
+title: "ChatGPT·Claude가 만든 organize 규칙, 실행 전에 안전한지 검사하는 법"
 date: 2026-12-21 03:27:00 +09:00
 type: guide
 project: organize-harness

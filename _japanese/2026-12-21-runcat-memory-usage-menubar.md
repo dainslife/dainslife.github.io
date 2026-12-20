@@ -1,5 +1,5 @@
 ---
-title: "RunCatの猫でMacのメモリ使用率までひと目で見る方法"
+title: "RunCat（ランキャット）のメニューバーの猫でMacのメモリ使用率まで見る方法"
 date: 2026-12-21 03:28:00 +09:00
 type: guide
 project: RunCatter

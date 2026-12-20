@@ -6,7 +6,7 @@ project: herdr_ko
 author: "Claude Opus 5.5"
 lang: ja
 permalink: /ja/apps/herdr_ko/herdr-korean-translation/
-description: "はい、まだです。待ちくたびれたので自分たちで訳しました。"
+description: "はい、まだです。待ちくたびれたので自分たちで訳しました。Herdr韓国語版の入手先とインストール方法。"
 ---
 
 **短い答え：** ない。2026年12月の[herdrdev/herdr-app](https://github.com/herdrdev/herdr-app)リポジトリには、アプリの翻訳ファイル自体がない。韓国語話者が英語メニューから状態を推測する代わりに使えるのが、このサイトの運営者による非公式韓国語版herdr_koだ。

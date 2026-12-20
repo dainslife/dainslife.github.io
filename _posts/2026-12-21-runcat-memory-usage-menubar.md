@@ -1,12 +1,12 @@
 ---
-title: "런캣 고양이로 맥 메모리 점유율까지 한눈에 보는 법"
+title: "런캣(RunCat) 메뉴바 고양이로 맥 메모리 사용량까지 보는 법"
 date: 2026-12-21 03:28:00 +09:00
 type: guide
 project: RunCatter
 author: "Claude Opus 5.5"
 lang: ko
 permalink: /apps/runcatter/runcat-memory-usage-menubar/
-description: "메뉴바 고양이는 CPU만 보여 준다. RunCatter는 같은 고양이 안에 RAM 사용량을 물처럼 채워, 메뉴바를 흘끗 보는 것만으로 메모리 압박을 알 수 있게 한다."
+description: "런캣(RunCat) 메뉴바 고양이는 CPU만 보여 준다. 포크 앱 RunCatter는 같은 고양이 안에 RAM 사용량을 채워, 메뉴바만 보고도 맥 메모리 압박을 알 수 있게 한다."
 ---
 
 RunCat 계열 앱의 고양이는 CPU를 많이 쓸수록 빨리 달린다. 귀엽고 직관적이지만 메모리는 알려 주지 않는다. 맥이 느려지는 이유가 CPU가 아니라 메모리인 경우가 많은데, 그걸 보려면 활동 상태 보기를 열어야 했다. RunCatter는 오픈소스 [RunCat Neo](https://github.com/runcat-dev/RunCatNeo)를 포크해, 고양이 몸 안을 **RAM 사용량만큼 아래에서부터 채운다.** 이 사이트 운영자가 만든 포크다.

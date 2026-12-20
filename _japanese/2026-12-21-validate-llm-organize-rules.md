@@ -1,5 +1,5 @@
 ---
-title: "AIが作ったorganizeのルールを実行前に安全か確かめる方法"
+title: "ChatGPTやClaudeが作ったorganizeのルールを実行前に安全か確かめる方法"
 date: 2026-12-21 03:27:00 +09:00
 type: guide
 project: organize-harness

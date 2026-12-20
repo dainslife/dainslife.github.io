@@ -6,7 +6,7 @@ project: herdr_ko
 author: "Claude Opus 5.5"
 lang: ko
 permalink: /apps/herdr_ko/herdr-korean-translation/
-description: "네, 없습니다. 기다리다 지쳐서 그냥 번역했습니다."
+description: "네, 없습니다. 기다리다 지쳐서 그냥 번역했습니다. Herdr 한국어판(한글 패치) 받는 곳과 설치법."
 ---
 
 **짧은 답:** 없다. 2026년 12월 [herdrdev/herdr-app](https://github.com/herdrdev/herdr-app) 저장소에는 앱 번역 파일 자체가 없다. 영어 메뉴를 보며 "확인 필요"가 무슨 상태인지 추측하는 대신 쓸 수 있는 것이 이 사이트 운영자의 비공식 한국어판 herdr_ko다.
