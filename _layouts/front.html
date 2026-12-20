@@ -22,6 +22,7 @@ layout: default
 {%- endif -%}
 
 <div class="front">
+  {%- if lead %}
   <section class="f-lead" aria-labelledby="lead-hed">
     <p class="kicker"><a href="{{ t.news | relative_url }}">{{ t.n_news }}</a> <span>{{ lead_label }} · {{ lead.date | date: "%Y.%m.%d" }} ({{ t.weekdays[lwd] }})</span></p>
     <h2 class="hed hed--xl" id="lead-hed"><a href="{{ lead.url | relative_url }}">{{ lead_head }}</a></h2>
@@ -46,6 +47,7 @@ layout: default
     <p class="more"><a href="{{ lead.url | relative_url }}">{{ t.k_more }} <span aria-hidden="true">→</span></a>{% if lead_digest %}<span class="m">{{ lead_n }}{{ t.k_items }}</span>{% endif %}</p>
   </section>
 
+  {%- if lead_digest or stories.size > 3 %}
   <section class="f-brief" aria-labelledby="brief-h">
     <h2 class="label" id="brief-h">{{ t.k_brief }}</h2>
     {%- if lead_digest %}
@@ -80,6 +82,8 @@ layout: default
     </ul>
     {%- endif %}
   </section>
+  {%- endif %}
+  {%- endif %}
 
   <aside class="f-side">
     {%- assign op = slops.first -%}
