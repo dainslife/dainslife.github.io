@@ -13,7 +13,9 @@
 <link rel="alternate" type="application/atom+xml" title="dainslife — {{ t.n_news }}" href="{{ t.feed | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{%- if lang == 'ja' -%}{%- assign cjk = "&family=Noto+Serif+JP:wght@400;600;900" -%}{%- elsif lang == 'ko' -%}{%- assign cjk = "&family=Noto+Serif+KR:wght@400;600;900" -%}{%- else -%}{%- assign cjk = "" -%}{%- endif %}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..900;1,8..60,400..700{{ cjk }}&display=swap">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+{%- if lang == 'ja' -%}{%- assign pre = "pretendardvariable-jp-dynamic-subset" -%}{%- else -%}{%- assign pre = "pretendardvariable-dynamic-subset" -%}{%- endif %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/{{ pre }}.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,800..900&text=dainslife&display=swap">
 <link rel="stylesheet" href="{{ '/assets/paper.css' | relative_url }}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23f6f1e7' text-anchor='middle'%3Ed%3C/text%3E%3C/svg%3E">

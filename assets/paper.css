@@ -13,7 +13,9 @@
   --rule: #141414;
   --accent: #8c1d18;
 
-  --serif: "Source Serif 4", "Noto Serif KR", "AppleMyungjo", Georgia, serif;
+  /* text face: sans. The serif survives only in the nameplate (a logotype, like most dailies). */
+  --serif: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --logo: "Source Serif 4", Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Apple SD Gothic Neo", "Hiragino Sans", "Noto Sans KR", "Noto Sans JP", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -22,7 +24,7 @@
   --col-gap: 28px;
   --measure: 40rem;
 }
-html[lang="ja"] { --serif: "Source Serif 4", "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif; }
+html[lang="ja"] { --serif: "Pretendard JP Variable", "Pretendard JP", -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -68,15 +70,15 @@ img { max-width: 100%; height: auto; }
   text-transform: uppercase;
 }
 .label--band { border-top-width: 3px; font-size: 14px; }
-.hed { margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
-.hed--xl { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; }
-.hed--art { font-size: clamp(30px, 4vw, 52px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
-.hed--op { font-size: 24px; line-height: 1.2; font-weight: 700; font-style: italic; }
+.hed { margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.hed--xl { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.18; font-weight: 750; letter-spacing: -.03em; }
+.hed--art { font-size: clamp(30px, 4vw, 48px); line-height: 1.15; font-weight: 750; letter-spacing: -.03em; }
+.hed--op { font-size: 23px; line-height: 1.3; font-weight: 700; }
 html[lang="ko"] .hed--op, html[lang="ja"] .hed--op { font-style: normal; }
 .hed--m { font-size: 20px; line-height: 1.25; }
 .hed--s { font-size: 17px; line-height: 1.3; }
 html[lang="ko"] .hed, html[lang="ja"] .hed { letter-spacing: -.015em; }
-.dek { margin: 12px 0 0; font-size: 19px; line-height: 1.45; color: var(--ink-2); }
+.dek { margin: 12px 0 0; font-size: 18px; line-height: 1.55; color: var(--ink-2); font-weight: 400; }
 .dek--s { font-size: 16px; }
 .byline { margin: 12px 0 0; font: 500 12px/1.4 var(--sans); color: var(--muted); letter-spacing: .02em; }
 .fine { margin: 8px 0 0; font: 400 12px/1.5 var(--sans); color: var(--muted); }
@@ -96,7 +98,7 @@ html[lang="ko"] .hed, html[lang="ja"] .hed { letter-spacing: -.015em; }
 .nameplate { text-align: center; border-top: 1px solid var(--rule); padding: 10px 0 4px; }
 .nameplate h1, .nameplate p { margin: 0; }
 .nameplate a {
-  font-family: "Source Serif 4", Georgia, serif;
+  font-family: var(--logo);
   font-variation-settings: "opsz" 60;
   font-weight: 800;
   font-size: 40px; line-height: 1;
@@ -186,7 +188,7 @@ html[lang="ko"] .hed, html[lang="ja"] .hed { letter-spacing: -.015em; }
 
 /* ── section fronts & lists ─────────────────────────── */
 .sec-head { padding: 6px 0 22px; margin-bottom: 8px; border-bottom: 3px solid var(--rule); }
-.sec-title { margin: 0; font: 800 clamp(34px, 5vw, 56px)/1.05 var(--serif); letter-spacing: -.025em; }
+.sec-title { margin: 0; font: 750 clamp(34px, 5vw, 52px)/1.1 var(--serif); letter-spacing: -.035em; }
 .sec-dek { margin: 10px 0 0; font-size: 18px; line-height: 1.45; color: var(--ink-2); max-width: 44rem; }
 
 .rows { list-style: none; margin: 0; padding: 0; }
@@ -244,7 +246,7 @@ html[lang="ko"] .hed, html[lang="ja"] .hed { letter-spacing: -.015em; }
 .pager a span { display: block; font: 600 11px var(--sans); color: var(--muted); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 3px; }
 .pager a:last-child:not(:first-child) { text-align: right; }
 
-.prose { font-size: 18px; line-height: 1.75; color: var(--ink); min-width: 0; }
+.prose { font-size: 17.5px; line-height: 1.78; letter-spacing: -.005em; color: var(--ink); min-width: 0; }
 html[lang="en"] .prose { line-height: 1.62; }
 .prose > :first-child { margin-top: 0; }
 .prose p { margin: 0 0 1.05em; }
@@ -282,7 +284,7 @@ html[lang="ko"] .prose blockquote, html[lang="ja"] .prose blockquote { font-styl
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px;
   font: 500 13px/1.4 var(--sans); color: var(--muted);
 }
-.colophon-name a { font: 800 22px/1 "Source Serif 4", Georgia, serif; color: var(--ink); letter-spacing: -.02em; }
+.colophon-name a { font: 800 22px/1 var(--logo); color: var(--ink); letter-spacing: -.02em; }
 .colophon nav { display: flex; flex-wrap: wrap; gap: 6px 18px; flex: 1; }
 .colophon p { margin: 0; }
 
