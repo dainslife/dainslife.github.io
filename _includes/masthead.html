@@ -1,0 +1,42 @@
+{%- comment -%}
+  One masthead for every page. Front pages (page.front) get the full nameplate and dateline;
+  every other page gets the compact bar — same name, same nav, same rules.
+{%- endcomment -%}
+{%- include alts.html -%}
+{%- assign cur = page.section | default: layout.section -%}
+{%- if page.collection -%}{%- if page.category == 'human-slop' -%}{%- assign cur = 'slop' -%}{%- else -%}{%- assign cur = 'news' -%}{%- endif -%}{%- endif -%}
+{%- assign now = site.time -%}
+{%- assign wd = now | date: "%w" | plus: 0 -%}
+{%- assign issue_no = digests.size | append: "" -%}
+<header class="mast{% if page.front %} mast--front{% endif %}">
+  <div class="mast-util">
+    <span class="mast-date">{{ now | date: "%Y.%m.%d" }} ({{ t.weekdays[wd] }})</span>
+    <nav class="langs" aria-label="Language">
+      {%- for l in site.data.i18n.langs -%}
+        {%- if l.code == 'ko' -%}{%- assign href = alt_ko -%}{%- elsif l.code == 'en' -%}{%- assign href = alt_en -%}{%- else -%}{%- assign href = alt_ja -%}{%- endif -%}
+        {%- if href == "" -%}{%- assign href = site.data.i18n[l.code].home -%}{%- endif -%}
+        {%- if l.code == lang -%}<span aria-current="true" lang="{{ l.code }}">{{ l.label }}</span>
+        {%- else -%}<a href="{{ href | relative_url }}" hreflang="{{ l.code }}" lang="{{ l.code }}">{{ l.label }}</a>{%- endif -%}
+      {%- endfor -%}
+    </nav>
+  </div>
+  {%- if page.front %}
+  <div class="nameplate"><h1><a href="{{ t.home | relative_url }}">dainslife</a></h1></div>
+  {%- else %}
+  <div class="nameplate"><p><a href="{{ t.home | relative_url }}">dainslife</a></p></div>
+  {%- endif %}
+  <nav class="sections" aria-label="Sections">
+    <a href="{{ t.news | relative_url }}"{% if cur == 'news' %} aria-current="page"{% endif %}>{{ t.n_news }}</a>
+    <a href="{{ t.slop | relative_url }}"{% if cur == 'slop' %} aria-current="page"{% endif %}>{{ t.n_slop }}</a>
+    <a href="{{ t.apps | relative_url }}"{% if cur == 'apps' %} aria-current="page"{% endif %}>{{ t.n_apps }}</a>
+    <a href="{{ t.archive | relative_url }}"{% if cur == 'archive' %} aria-current="page"{% endif %}>{{ t.n_archive }}</a>
+    <a href="{{ t.tags | relative_url }}"{% if cur == 'tags' %} aria-current="page"{% endif %}>{{ t.n_tags }}</a>
+  </nav>
+  {%- if page.front %}
+  <div class="dateline">
+    <span>{{ now | date: t.date_long }}</span>
+    <span>{{ t.edition }}</span>
+    <span>{{ t.issue | replace: "%n", issue_no }}</span>
+  </div>
+  {%- endif %}
+</header>

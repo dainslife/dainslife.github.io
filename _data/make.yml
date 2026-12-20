@@ -1,0 +1,22 @@
+# "만드는 것" 모듈 — 규칙(2026-12-20): 공개 저장소 && 실제 릴리즈된 패키지(GitHub Release 자산 · PyPI · npm).
+# 선택은 허브 scripts/build.py가 하고, 이 파일은 그 결과를 손으로 옮긴 사본이다(같은 순서, 릴리즈 날짜 내림차순).
+- name: organize-gui
+  version: v0.11.0
+  url: https://github.com/dainslife/organize-gui
+  blurb: "organize v3의 config.yaml을 시각적으로 편집·검증·실행하고 launchd 스케줄까지 맡는 네이티브 macOS GUI. tkinter로만 짜서 Electron이 없다."
+  note: tfeldmann/organize의 동반 GUI (비공식)
+  install: brew install dainslife/tap/organize-gui
+- name: organize-harness
+  version: v1.0.0
+  url: https://github.com/dainslife/organize-harness
+  blurb: "organize-gui가 쓰는 v3 문법 검증·자동 수정 계층. LLM이 만든 규칙을 그대로 믿지 않도록 안전 정책과 파일 유형 분류를 따로 떼어 둔 패키지."
+- name: RunCatter
+  version: v0.3.0
+  url: https://github.com/dainslife/RunCatter
+  blurb: "macOS 메뉴바를 달리는 고양이. RunCatter 포크(Swift)로 직접 빌드를 배포한다."
+  note: fork
+- name: herdr_ko
+  version: v0.1.21-ko.2
+  url: https://github.com/dainslife/herdr_ko
+  blurb: "터미널·코딩 에이전트 데스크톱 앱 Herdr의 비공식 한국어 번역판. 한국어 빌드를 직접 릴리즈한다."
+  note: fork

@@ -1,0 +1,36 @@
+openai:
+  label: "OpenAI"
+  count: 11
+google:
+  label: "Google"
+  count: 10
+open-weights:
+  label: "オープンウェイト"
+  count: 9
+anthropic:
+  label: "Anthropic"
+  count: 8
+meta:
+  label: "Meta"
+  count: 6
+safety:
+  label: "安全・規制"
+  count: 6
+benchmarks:
+  label: "ベンチマーク"
+  count: 5
+korea:
+  label: "韓国"
+  count: 5
+coding-agents:
+  label: "コーディングエージェント"
+  count: 4
+hardware:
+  label: "ハードウェア"
+  count: 4
+pricing:
+  label: "料金"
+  count: 4
+xai:
+  label: "xAI"
+  count: 4

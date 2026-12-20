@@ -1,0 +1,16 @@
+{%- comment -%} One digest as a ruled row: date | top headline + two more | item count. include.d {%- endcomment -%}
+{%- include extract.html src=include.d.content -%}
+{%- assign dwd = include.d.date | date: "%w" | plus: 0 -%}
+<li class="row">
+  <p class="row-date"><a href="{{ include.d.url | relative_url }}"><b>{{ include.d.date | date: "%m.%d" }}</b><span>{{ include.d.date | date: "%Y" }} · {{ t.weekdays[dwd] }}{%- assign hm = include.d.date | date: "%H%M" -%}{% if hm != "0900" %} · {{ include.d.date | date: "%H:%M" }}{% endif %}</span></a></p>
+  <div class="row-body">
+    <h3 class="hed hed--s"><a href="{{ include.d.url | relative_url }}">{{ x_heads[x_lead] }}</a></h3>
+    <ul class="row-more">
+    {%- assign shown = 0 -%}
+    {%- for h in x_heads -%}{%- if forloop.index0 == x_lead -%}{%- continue -%}{%- endif -%}{%- assign shown = shown | plus: 1 -%}{%- if shown > 3 -%}{%- break -%}{%- endif -%}
+      <li>{{ h }}</li>
+    {%- endfor -%}
+    </ul>
+  </div>
+  <p class="row-count">{{ x_count }}<span>{{ t.k_items }}</span></p>
+</li>

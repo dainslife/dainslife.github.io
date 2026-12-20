@@ -1,0 +1,18 @@
+{%- comment -%}
+  Page context for every template: language, strings, and the right collection.
+  Jekyll renders page content before its layout, so layouts AND content pages include this.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == 'en' -%}
+  {%- assign docs = site.english | sort: 'date' | reverse -%}
+  {%- assign ptags = site.data['en-post-tags'] -%}{%- assign tagdata = site.data['en-tags'] -%}{%- assign make = site.data['make-en'] -%}
+{%- elsif lang == 'ja' -%}
+  {%- assign docs = site.japanese | sort: 'date' | reverse -%}
+  {%- assign ptags = site.data['ja-post-tags'] -%}{%- assign tagdata = site.data['ja-tags'] -%}{%- assign make = site.data['make-ja'] -%}
+{%- else -%}
+  {%- assign docs = site.posts -%}
+  {%- assign ptags = site.data['post-tags'] -%}{%- assign tagdata = site.data.tags -%}{%- assign make = site.data.make -%}
+{%- endif -%}
+{%- assign digests = docs | where_exp: "d", "d.category != 'human-slop'" -%}
+{%- assign slops = docs | where_exp: "d", "d.category == 'human-slop'" -%}

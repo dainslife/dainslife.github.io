@@ -1,0 +1,8 @@
+<li class="row row--op">
+  <p class="row-date"><a href="{{ include.d.url | relative_url }}"><b>{{ include.d.date | date: "%m.%d" }}</b><span>{{ include.d.date | date: "%Y" }}</span></a></p>
+  <div class="row-body">
+    <h3 class="hed hed--m"><a href="{{ include.d.url | relative_url }}">{{ include.d.title }}</a></h3>
+    {% if include.d.description %}<p class="row-dek">{{ include.d.description }}</p>{% endif %}
+  </div>
+  <p class="row-count"></p>
+</li>

@@ -1,0 +1,20 @@
+{%- comment -%} Model index as a market-data table. Parses the auto-generated Markdown table in _data/rankings.yml. include.limit {%- endcomment -%}
+{%- assign r_rows = site.data.rankings.table | newline_to_br | split: "<br />" -%}
+{%- assign r_lim = include.limit | default: 10 -%}
+<h2 class="label ticker-h"><span>{{ t.k_index }}</span><span class="asof">{{ site.data.rankings.updated | replace: "-", "." }}</span></h2>
+<table class="ticker">
+  <thead><tr><th scope="col" class="num">{{ t.k_index_cols[0] }}</th><th scope="col">{{ t.k_index_cols[1] }}</th><th scope="col" class="num">{{ t.k_index_cols[2] }}</th><th scope="col" class="num">{{ t.k_index_cols[3] }}</th>{% if include.full %}<th scope="col" class="num">{{ t.k_index_cols[4] }}</th>{% endif %}</tr></thead>
+  <tbody>
+  {%- assign r_n = 0 -%}
+  {%- for row in r_rows -%}
+    {%- assign c = row | strip | split: "|" -%}
+    {%- if c.size < 5 -%}{%- continue -%}{%- endif -%}
+    {%- assign rank = c[1] | strip | plus: 0 -%}
+    {%- if rank < 1 -%}{%- continue -%}{%- endif -%}
+    {%- assign r_n = r_n | plus: 1 -%}{%- if r_n > r_lim -%}{%- break -%}{%- endif -%}
+    {%- assign model = c[2] | strip -%}{%- assign mname = model | split: " (" | first -%}{%- assign mvar = model | remove_first: mname | strip | remove: "(" | remove: ")" -%}
+    <tr><td class="num">{{ rank }}</td><td class="model">{{ mname }}{% if mvar != "" %} <small>{{ mvar }}</small>{% endif %}</td><td class="num strong">{{ c[3] | strip }}</td><td class="num">{{ c[4] | strip }}</td>{% if include.full %}<td class="num">{{ c[5] | strip }}</td>{% endif %}</tr>
+  {%- endfor %}
+  </tbody>
+</table>
+<p class="fine">{{ t.k_index_note }}</p>

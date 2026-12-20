@@ -1,0 +1,42 @@
+# dainslife — one Jekyll site, one layout, one stylesheet.
+# Hub (/, /en/, /ja/), AI news (/ai-news/…) and Human-Slop share every template.
+title: dainslife
+description: "AI 뉴스, 사설, 만드는 것."
+url: "https://dainslife.github.io"
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+permalink: /ai-news/:year-:month-:day/
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+feed:
+  path: ai-news/feed.xml
+  posts_limit: 30
+collections:
+  english:
+    output: true
+  japanese:
+    output: true
+defaults:
+  - scope: { path: "" }
+    values: { lang: ko }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: english }
+    values: { layout: post, lang: en }
+  - scope: { path: "", type: japanese }
+    values: { layout: post, lang: ja }
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - scripts
+  - docs
+  - .github

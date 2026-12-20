@@ -1,0 +1,17 @@
+{%- include ctx.html -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+<a class="skip" href="#main">{{ t.skip }}</a>
+<div class="page">
+{% include masthead.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+</div>
+</body>
+</html>

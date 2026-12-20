@@ -1,0 +1,14 @@
+{%- comment -%} Sets alt_ko / alt_en / alt_ja: the same page in each language, or blank. {%- endcomment -%}
+{%- assign alt_ko = "" -%}{%- assign alt_en = "" -%}{%- assign alt_ja = "" -%}
+{%- if page.collection -%}
+  {%- assign fname = page.path | split: "/" | last -%}
+  {%- assign m = site.posts | where_exp: "d", "d.path contains fname" | first -%}{%- if m -%}{%- assign alt_ko = m.url -%}{%- endif -%}
+  {%- assign m = site.english | where_exp: "d", "d.path contains fname" | first -%}{%- if m -%}{%- assign alt_en = m.url -%}{%- endif -%}
+  {%- assign m = site.japanese | where_exp: "d", "d.path contains fname" | first -%}{%- if m -%}{%- assign alt_ja = m.url -%}{%- endif -%}
+{%- elsif page.key -%}
+  {%- assign alt_ko = site.data.i18n.ko[page.key] -%}{%- assign alt_en = site.data.i18n.en[page.key] -%}{%- assign alt_ja = site.data.i18n.ja[page.key] -%}
+{%- elsif page.tag -%}
+  {%- assign alt_ko = site.data.i18n.ko.tag_base | append: page.tag | append: "/" -%}
+  {%- assign alt_en = site.data.i18n.en.tag_base | append: page.tag | append: "/" -%}
+  {%- assign alt_ja = site.data.i18n.ja.tag_base | append: page.tag | append: "/" -%}
+{%- endif -%}

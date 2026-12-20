@@ -1,0 +1,21 @@
+# 「作っているもの」モジュール（日本語）。make.yml と同じアプリ・同じ順序の手動ミラー。
+- name: organize-gui
+  version: v0.11.0
+  url: https://github.com/dainslife/organize-gui
+  blurb: "organize v3のconfig.yamlを視覚的に編集・検証・実行し、launchdスケジュールまで担うネイティブmacOS GUI。tkinterだけで作られておりElectronは不要。"
+  note: tfeldmann/organize の非公式コンパニオンGUI
+  install: brew install dainslife/tap/organize-gui
+- name: organize-harness
+  version: v1.0.0
+  url: https://github.com/dainslife/organize-harness
+  blurb: "organize-guiが使うv3構文の検証・自動修正レイヤー。LLMが生成したルールをそのまま信じないよう、安全ポリシーとファイル種別判定を分離したパッケージ。"
+- name: RunCatter
+  version: v0.3.0
+  url: https://github.com/dainslife/RunCatter
+  blurb: "macOSメニューバーを走る猫。RunCatterのフォーク(Swift)を直接ビルドして配布。"
+  note: フォーク
+- name: herdr_ko
+  version: v0.1.21-ko.2
+  url: https://github.com/dainslife/herdr_ko
+  blurb: "ターミナル・コーディングエージェント向けデスクトップアプリHerdrの非公式韓国語翻訳版。韓国語ビルドを直接リリース。"
+  note: フォーク

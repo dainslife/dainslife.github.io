@@ -1,0 +1,18 @@
+updated: "2026-12-12"
+table: |
+  <!-- 자동 생성 · 직접 수정 금지 -->
+  
+  | 순위 | 모델 | AA 점수 | 혼합가격($/M) | 점수당 가격($/점) |
+  |---|---|---|---|---|
+  | 1 | Claude Fable 5.2 (Max, Default Fallback) | 65 | 16 | 0.246 |
+  | 2 | GPT-6.3 Astra (Max) | 64 | 16 | 0.25 |
+  | 3 | GPT-6.3 Astra (Persistent) | 63 | 16 | 0.254 |
+  | 4 | Gemini 4 Neon (Xhigh) | 62 | 6 | 0.097 |
+  | 5 | GPT-6.3 Astra (Xhigh) | 62 | 16 | 0.258 |
+  | 6 | GPT-6.2 Astra (Xhigh) | 62 | 16 | 0.258 |
+  | 7 | GPT-6.2 Astra (Max) | 62 | 16 | 0.258 |
+  | 8 | Claude Fable 5.2 (Xhigh, Default Fallback) | 62 | 16 | 0.258 |
+  | 9 | Claude Fable 5.2 (High, Default Fallback) | 62 | 16 | 0.258 |
+  | 10 | GPT-6.3 Astra (High) | 61 | 16 | 0.262 |
+  
+  가격은 OpenRouter와 교차검증 기준 ±20% 이내 일치.

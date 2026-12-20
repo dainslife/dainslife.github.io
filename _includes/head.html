@@ -1,0 +1,18 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+{%- if page.description -%}{%- assign desc = page.description -%}{%- elsif page.key == 'slop' -%}{%- assign desc = t.slop_dek -%}{%- elsif page.key == 'apps' -%}{%- assign desc = t.apps_dek -%}{%- else -%}{%- assign desc = t.news_dek -%}{%- endif -%}
+{% seo title=false %}
+<title>{% if page.title and page.front != true %}{{ page.title | strip_html }} · dainslife{% else %}dainslife{% endif %}</title>
+<meta name="description" content="{{ desc | strip_html | strip | escape }}">
+{%- include alts.html -%}
+{% if alt_ko != "" %}<link rel="alternate" hreflang="ko" href="{{ alt_ko | absolute_url }}">{% endif %}
+{% if alt_en != "" %}<link rel="alternate" hreflang="en" href="{{ alt_en | absolute_url }}">{% endif %}
+{% if alt_ja != "" %}<link rel="alternate" hreflang="ja" href="{{ alt_ja | absolute_url }}">{% endif %}
+<link rel="alternate" type="application/atom+xml" title="dainslife — {{ t.n_news }}" href="{{ t.feed | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{%- if lang == 'ja' -%}{%- assign cjk = "&family=Noto+Serif+JP:wght@400;600;900" -%}{%- elsif lang == 'ko' -%}{%- assign cjk = "&family=Noto+Serif+KR:wght@400;600;900" -%}{%- else -%}{%- assign cjk = "" -%}{%- endif %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..900;1,8..60,400..700{{ cjk }}&display=swap">
+<link rel="stylesheet" href="{{ '/assets/paper.css' | relative_url }}">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='24' font-weight='700' fill='%23f6f1e7' text-anchor='middle'%3Ed%3C/text%3E%3C/svg%3E">

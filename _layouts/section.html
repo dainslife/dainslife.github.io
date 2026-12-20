@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{%- include ctx.html -%}
+<header class="sec-head">
+  {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+  <h1 class="sec-title">{{ page.title }}</h1>
+  {% if page.dek %}<p class="sec-dek">{{ page.dek }}</p>{% endif %}
+</header>
+{{ content }}

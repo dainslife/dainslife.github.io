@@ -1,0 +1,30 @@
+{%- comment -%}
+  Pull the linked items out of a rendered digest (sections 1–3; section 4 is a note to self).
+  In:  include.src (rendered HTML).  Out: x_heads, x_deks, x_hots (parallel arrays), x_count.
+  Headline = the item's link text before " — "; dek = the rest. Leading marker emoji are dropped.
+{%- endcomment -%}
+{%- assign x_body = include.src | split: '<h2 id="4-' | first -%}
+{%- assign x_chunks = x_body | split: "<li>" -%}
+{%- assign x_h = "" -%}{%- assign x_d = "" -%}{%- assign x_k = "" -%}{%- assign x_count = 0 -%}
+{%- for c in x_chunks offset: 1 -%}
+  {%- assign li = c | split: "</li>" | first -%}
+  {%- unless li contains "<a href" -%}{%- continue -%}{%- endunless -%}
+  {%- comment -%} drop a trailing source attribution like "(<a>GeekNews</a>)" {%- endcomment -%}
+  {%- assign tailh = li | split: "(" | last -%}{%- assign tl = tailh | slice: 0, 3 -%}
+  {%- if tl == "<a " -%}{%- assign cut = "(" | append: tailh -%}{%- assign li = li | replace: cut, "" -%}{%- endif -%}
+  {%- assign parts = li | split: " — " -%}
+  {%- assign head = parts[0] | strip_html | remove: "🔥" | remove: "⚠️" | remove: "⚠" | remove: "🇰🇷" | remove: "🏛️" | remove: "🏛" | remove: "🔒" | remove: "⚖️" | remove: "⚖" | remove: "🛠️" | remove: "🛠" | remove: "🛡️" | remove: "🛡" | strip_newlines | strip | truncate: 110 -%}
+  {%- if parts.size > 1 -%}
+    {%- assign dek = li | remove_first: parts[0] | remove_first: " — " | strip_html | strip_newlines | strip | truncate: 170 -%}
+  {%- else -%}{%- assign dek = "" -%}{%- endif -%}
+  {%- if li contains "🔥" -%}{%- assign hot = "1" -%}{%- else -%}{%- assign hot = "0" -%}{%- endif -%}
+  {%- assign x_h = x_h | append: head | append: "¦" -%}
+  {%- assign x_d = x_d | append: dek | append: " ¦" -%}
+  {%- assign x_k = x_k | append: hot | append: "¦" -%}
+  {%- assign x_count = x_count | plus: 1 -%}
+{%- endfor -%}
+{%- assign x_heads = x_h | split: "¦" -%}
+{%- assign x_deks = x_d | split: "¦" -%}
+{%- assign x_hots = x_k | split: "¦" -%}
+{%- assign x_lead = 0 -%}
+{%- for k in x_hots -%}{%- if k == "1" -%}{%- assign x_lead = forloop.index0 -%}{%- break -%}{%- endif -%}{%- endfor -%}

@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{%- include ctx.html -%}
+{%- assign is_op = false -%}{%- if page.category == 'human-slop' -%}{%- assign is_op = true -%}{%- endif -%}
+{%- unless is_op -%}{%- include extract.html src=content -%}{%- endunless -%}
+<article class="article{% if is_op %} article--op{% endif %}">
+  <header class="art-head">
+    {%- if is_op %}
+    <p class="kicker"><a href="{{ t.slop | relative_url }}">{{ t.n_slop }}</a> <span>{{ t.k_opinion }}</span></p>
+    <h1 class="hed hed--art">{{ page.title }}</h1>
+    {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
+    {%- else %}
+    <p class="kicker"><a href="{{ t.news | relative_url }}">{{ t.n_news }}</a> <span>{{ t.k_digest }}</span></p>
+    <h1 class="hed hed--art">{{ page.date | date: t.date_long }}{% assign hm = page.date | date: "%H%M" %}{% if hm != "0900" %} <span class="hm">{{ page.date | date: "%H:%M" }}</span>{% endif %}</h1>
+    <p class="dek">{% assign shown = 0 %}{% for k in x_hots %}{% if k == "1" %}{% if shown > 0 %} · {% endif %}{{ x_heads[forloop.index0] }}{% assign shown = shown | plus: 1 %}{% if shown == 3 %}{% break %}{% endif %}{% endif %}{% endfor %}{% if shown == 0 %}{{ x_heads[0] }}{% endif %}</p>
+    {%- endif %}
+    <p class="byline"><span>dainslife</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d %H:%M" }} KST</time></p>
+  </header>
+
+  <div class="art-grid">
+    <div class="prose">
+{{ content }}
+    </div>
+    <aside class="rail">
+      {%- if is_op %}
+      <section class="rail-box">
+        <h2 class="label">{{ t.n_slop }}</h2>
+        <p class="fine fine--l">{{ t.slop_dek }}</p>
+      </section>
+      {%- else %}
+      <section class="rail-box">
+        <h2 class="label">{{ t.k_in_issue }}</h2>
+        <ol class="toc">
+        {%- assign hs = content | split: "<h2" -%}
+        {%- for c in hs offset: 1 -%}
+          {%- assign hid = c | split: 'id="' | last | split: '"' | first -%}
+          {%- assign htxt = c | split: "</h2>" | first | split: ">" | last | strip -%}
+          {%- assign body = c | split: "</h2>" | last -%}{%- assign hn = body | split: "<li>" | size | minus: 1 %}
+          <li><a href="#{{ hid }}">{{ htxt }}</a><span>{{ hn }}</span></li>
+        {%- endfor %}
+        </ol>
+      </section>
+      {%- assign mytags = ptags[page.path] -%}
+      {%- if mytags %}
+      <section class="rail-box">
+        <h2 class="label">{{ t.k_tags_in }}</h2>
+        <p class="taglist">{% for tg in mytags %}<a href="{{ t.tag_base | append: tg | append: '/' | relative_url }}">{{ tagdata[tg].label | default: tg }}</a>{% endfor %}</p>
+      </section>
+      {%- endif %}
+      <section class="rail-box rail-box--mkt">
+        {% include index-table.html limit=5 %}
+      </section>
+      {%- endif %}
+      {%- assign pos = -1 -%}
+      {%- for d in digests -%}{%- if d.url == page.url -%}{%- assign pos = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+      {%- if pos >= 0 -%}
+        {%- assign newer_i = pos | minus: 1 -%}{%- assign older_i = pos | plus: 1 %}
+      <nav class="rail-box pager" aria-label="Issues">
+        {% if newer_i >= 0 %}{% assign nd = digests[newer_i] %}<a href="{{ nd.url | relative_url }}"><span>{{ t.k_newer }}</span>{{ nd.date | date: "%Y.%m.%d" }}</a>{% endif %}
+        {% if older_i < digests.size %}{% assign od = digests[older_i] %}<a href="{{ od.url | relative_url }}"><span>{{ t.k_older }}</span>{{ od.date | date: "%Y.%m.%d" }}</a>{% endif %}
+      </nav>
+      {%- endif %}
+    </aside>
+  </div>
+</article>

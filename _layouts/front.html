@@ -1,0 +1,97 @@
+---
+layout: default
+---
+{%- include ctx.html -%}
+{%- assign latest = digests.first -%}
+{%- include extract.html src=latest.content -%}
+{%- comment -%} Two secondary stories: the next 🔥 items, topped up with the next items in order. {%- endcomment -%}
+{%- assign sec = "," -%}{%- assign nsec = 0 -%}
+{%- for k in x_hots -%}{%- assign i = forloop.index0 -%}{%- if k == "1" and i != x_lead and nsec < 2 -%}{%- assign sec = sec | append: i | append: "," -%}{%- assign nsec = nsec | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- for k in x_hots -%}{%- assign i = forloop.index0 -%}{%- assign key = "," | append: i | append: "," -%}{%- if i != x_lead and nsec < 2 -%}{%- unless sec contains key -%}{%- assign sec = sec | append: i | append: "," -%}{%- assign nsec = nsec | plus: 1 -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
+{%- assign sec_idx = sec | split: "," -%}
+{%- assign lwd = latest.date | date: "%w" | plus: 0 -%}
+
+<div class="front">
+  <section class="f-lead" aria-labelledby="lead-hed">
+    <p class="kicker"><a href="{{ t.news | relative_url }}">{{ t.n_news }}</a> <span>{{ latest.date | date: "%Y.%m.%d" }} ({{ t.weekdays[lwd] }})</span></p>
+    <h2 class="hed hed--xl" id="lead-hed"><a href="{{ latest.url | relative_url }}">{{ x_heads[x_lead] }}</a></h2>
+    {% if x_deks[x_lead] != "" %}<p class="dek">{{ x_deks[x_lead] }}</p>{% endif %}
+    <div class="f-second">
+    {%- for s in sec_idx -%}{%- if s == "" -%}{%- continue -%}{%- endif -%}{%- assign n = s | plus: 0 %}
+      <article>
+        <h3 class="hed hed--m"><a href="{{ latest.url | relative_url }}">{{ x_heads[n] }}</a></h3>
+        {% if x_deks[n] != "" %}<p>{{ x_deks[n] | truncate: 130 }}</p>{% endif %}
+      </article>
+    {%- endfor %}
+    </div>
+    <p class="more"><a href="{{ latest.url | relative_url }}">{{ t.k_more }} <span aria-hidden="true">→</span></a><span class="m">{{ x_count }}{{ t.k_items }}</span></p>
+  </section>
+
+  <section class="f-brief" aria-labelledby="brief-h">
+    <h2 class="label" id="brief-h">{{ t.k_brief }}</h2>
+    <ul class="brief">
+    {%- assign shown = 0 -%}
+    {%- for h in x_heads -%}
+      {%- assign i = forloop.index0 -%}{%- assign key = "," | append: i | append: "," -%}
+      {%- if i == x_lead or sec contains key -%}{%- continue -%}{%- endif -%}
+      {%- assign shown = shown | plus: 1 -%}{%- if shown > 9 -%}{%- break -%}{%- endif %}
+      <li><a href="{{ latest.url | relative_url }}">{{ h }}</a></li>
+    {%- endfor %}
+    </ul>
+    {%- if shown < 7 and digests.size > 1 -%}
+      {%- assign prev = digests[1] -%}{%- assign room = 8 | minus: shown -%}
+      {%- include extract.html src=prev.content -%}{%- assign pwd = prev.date | date: "%w" | plus: 0 %}
+    <p class="brief-sub">{{ prev.date | date: "%m.%d" }} ({{ t.weekdays[pwd] }})</p>
+    <ul class="brief">
+    {%- for h in x_heads limit: room %}
+      <li><a href="{{ prev.url | relative_url }}">{{ h }}</a></li>
+    {%- endfor %}
+    </ul>
+    {%- endif %}
+  </section>
+
+  <aside class="f-side">
+    {%- assign op = slops.first -%}
+    {%- if op %}
+    <section class="op" aria-labelledby="op-h">
+      <h2 class="label" id="op-h"><a href="{{ t.slop | relative_url }}">{{ t.k_opinion }}</a></h2>
+      <p class="kicker kicker--plain">{{ t.n_slop }}</p>
+      <h3 class="hed hed--op"><a href="{{ op.url | relative_url }}">{{ op.title }}</a></h3>
+      {% if op.description %}<p class="dek dek--s">{{ op.description }}</p>{% endif %}
+      <p class="byline">{{ op.date | date: "%Y.%m.%d" }}</p>
+    </section>
+    {%- endif %}
+    <section class="mkt" aria-label="{{ t.k_index }}">
+      {% include index-table.html limit=8 %}
+    </section>
+  </aside>
+</div>
+
+<section class="band" aria-labelledby="prev-h">
+  <h2 class="label label--band" id="prev-h"><a href="{{ t.archive | relative_url }}">{{ t.k_prev }}</a></h2>
+  <ul class="issues">
+  {%- for d in digests offset: 1 limit: 8 -%}
+    {%- include extract.html src=d.content -%}
+    {%- assign dwd = d.date | date: "%w" | plus: 0 -%}{%- assign hm = d.date | date: "%H%M" %}
+    <li>
+      <p class="issue-date"><b>{{ d.date | date: "%m.%d" }}</b> {{ t.weekdays[dwd] }}{% if hm != "0900" %} {{ d.date | date: "%H:%M" }}{% endif %}</p>
+      <h3 class="hed hed--s"><a href="{{ d.url | relative_url }}">{{ x_heads[x_lead] }}</a></h3>
+      <p class="m">{{ x_count }}{{ t.k_items }}</p>
+    </li>
+  {%- endfor %}
+  </ul>
+  <p class="more"><a href="{{ t.news | relative_url }}">{{ t.k_all_digests }} <span aria-hidden="true">→</span></a></p>
+</section>
+
+<section class="band" aria-labelledby="apps-h">
+  <h2 class="label label--band" id="apps-h"><a href="{{ t.apps | relative_url }}">{{ t.k_apps }}</a></h2>
+  <ul class="apps">
+  {%- for a in make limit: 4 %}
+    <li>
+      <h3 class="app-name"><a href="{{ a.url }}">{{ a.name }}</a></h3>
+      <p class="ver">{{ a.version }}</p>
+      <p>{{ a.blurb | truncate: 96 }}</p>
+    </li>
+  {%- endfor %}
+  </ul>
+</section>

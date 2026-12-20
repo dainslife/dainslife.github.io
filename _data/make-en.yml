@@ -1,0 +1,22 @@
+# English wording for the "Making" module beside English digests.
+# Same apps, order, versions and rule as the hub; Korean lives in _data/make.yml.
+- name: organize-gui
+  version: v0.11.0
+  url: https://github.com/dainslife/organize-gui
+  blurb: "A native macOS GUI for visually editing, validating and running organize v3's config.yaml, launchd schedules included. Written with tkinter alone — no Electron."
+  note: Companion GUI for tfeldmann/organize (unofficial)
+  install: brew install dainslife/tap/organize-gui
+- name: organize-harness
+  version: v1.0.0
+  url: https://github.com/dainslife/organize-harness
+  blurb: "The validation and auto-fix layer for the organize v3 syntax that organize-gui uses. A separate package for safety policies and file-type classification, so rules written by an LLM are never trusted as-is."
+- name: RunCatter
+  version: v0.3.0
+  url: https://github.com/dainslife/RunCatter
+  blurb: "A cat that lives in your macOS menu bar. Ships its own builds of the RunCatter fork in Swift."
+  note: fork
+- name: herdr_ko
+  version: v0.1.21-ko.2
+  url: https://github.com/dainslife/herdr_ko
+  blurb: "An unofficial Korean translation of Herdr, a desktop app for terminals and coding agents. Ships its own Korean builds."
+  note: fork

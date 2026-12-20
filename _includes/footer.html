@@ -1,0 +1,12 @@
+<footer class="colophon">
+  <div class="colophon-name"><a href="{{ t.home | relative_url }}">dainslife</a></div>
+  <nav aria-label="Footer">
+    <a href="{{ t.news | relative_url }}">{{ t.n_news }}</a>
+    <a href="{{ t.slop | relative_url }}">{{ t.n_slop }}</a>
+    <a href="{{ t.apps | relative_url }}">{{ t.n_apps }}</a>
+    <a href="{{ t.archive | relative_url }}">{{ t.n_archive }}</a>
+    <a href="{{ t.feed | relative_url }}">{{ t.n_feed }}</a>
+    <a href="https://github.com/dainslife">GitHub</a>
+  </nav>
+  <p>© {{ site.time | date: "%Y" }} dainslife</p>
+</footer>

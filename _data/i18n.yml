@@ -1,0 +1,161 @@
+# Every screen string, three languages. Keys are shared; templates read t = site.data.i18n[lang].
+ko:
+  locale: ko-KR
+  date_long: "%Y년 %-m월 %-d일"
+  home: /
+  news: /ai-news/
+  slop: /ai-news/human-slop/
+  archive: /ai-news/archive/
+  tags: /ai-news/tags/
+  tag_base: /ai-news/tag/
+  apps: /apps/
+  feed: /ai-news/feed.xml
+  n_news: AI 뉴스
+  n_slop: 휴먼-슬롭
+  n_apps: 만드는 것
+  n_archive: 아카이브
+  n_tags: 태그
+  n_feed: 피드
+  skip: 본문으로 건너뛰기
+  edition: 한국어판
+  issue: 제 %n호
+  weekdays: [일, 월, 화, 수, 목, 금, 토]
+  city: 서울
+  k_lead: 1면
+  k_brief: 요약
+  k_opinion: 오피니언
+  k_index: 모델 지수
+  k_index_note: "Artificial Analysis 지수 기준 상위 10개. 가격은 입출력 혼합, 100만 토큰당 달러."
+  k_index_cols: [순위, 모델, 지수, 가격, 점당]
+  k_prev: 지난 호
+  k_apps: 만드는 것
+  k_digest: 다이제스트
+  k_more: 전문 보기
+  k_read: 읽기
+  k_items: 건
+  k_all_digests: 모든 다이제스트
+  k_all_apps: 전체 목록
+  k_in_issue: 이 호의 기사
+  k_tags_in: 이 호의 태그
+  k_newer: 다음 호
+  k_older: 이전 호
+  k_translations: 다른 언어
+  slop_dek: 주제와 입장은 사람이 정하고, 문장은 AI가 씁니다.
+  news_dek: AI 모델, 가격, 코딩 에이전트 뉴스. 출처 링크 포함.
+  apps_dek: 공개 저장소이면서 실제 릴리즈가 있는 것만 싣습니다.
+  apps_install: 설치
+  archive_title: 아카이브
+  tags_title: 태그
+  tag_kicker: 태그
+  count_posts: "%n건"
+  empty: 아직 발행된 글이 없습니다.
+  updated: 갱신
+  foot: 발행 dainslife · 서울
+en:
+  locale: en-US
+  date_long: "%B %-d, %Y"
+  home: /en/
+  news: /ai-news/en/
+  slop: /ai-news/en/human-slop/
+  archive: /ai-news/en/archive/
+  tags: /ai-news/en/tags/
+  tag_base: /ai-news/en/tag/
+  apps: /en/apps/
+  feed: /ai-news/en/feed.xml
+  n_news: AI News
+  n_slop: Human-Slop
+  n_apps: Things I make
+  n_archive: Archive
+  n_tags: Tags
+  n_feed: Feed
+  skip: Skip to content
+  edition: English edition
+  issue: "No. %n"
+  weekdays: [Sun, Mon, Tue, Wed, Thu, Fri, Sat]
+  city: Seoul
+  k_lead: Front page
+  k_brief: In brief
+  k_opinion: Opinion
+  k_index: Model index
+  k_index_note: "Top 10 by the Artificial Analysis index. Price is blended input/output, US$ per million tokens."
+  k_index_cols: ["#", Model, Index, Price, Per pt]
+  k_prev: Previous issues
+  k_apps: Things I make
+  k_digest: Digest
+  k_more: Full digest
+  k_read: Read
+  k_items: " items"
+  k_all_digests: All digests
+  k_all_apps: Full list
+  k_in_issue: In this issue
+  k_tags_in: Tags in this issue
+  k_newer: Newer
+  k_older: Older
+  k_translations: Other languages
+  slop_dek: "A person sets the topic and the position; AI writes the sentences."
+  news_dek: "News on AI models, pricing and coding agents, with source links."
+  apps_dek: Only public repositories with a real release are listed.
+  apps_install: Install
+  archive_title: Archive
+  tags_title: Tags
+  tag_kicker: Tag
+  count_posts: "%n posts"
+  empty: No posts published yet.
+  updated: Updated
+  foot: Published by dainslife · Seoul
+ja:
+  locale: ja-JP
+  date_long: "%Y年%-m月%-d日"
+  home: /ja/
+  news: /ai-news/ja/
+  slop: /ai-news/ja/human-slop/
+  archive: /ai-news/ja/archive/
+  tags: /ai-news/ja/tags/
+  tag_base: /ai-news/ja/tag/
+  apps: /ja/apps/
+  feed: /ai-news/ja/feed.xml
+  n_news: AIニュース
+  n_slop: ヒューマン・スロップ
+  n_apps: 作っているもの
+  n_archive: アーカイブ
+  n_tags: タグ
+  n_feed: フィード
+  skip: 本文へスキップ
+  edition: 日本語版
+  issue: 第%n号
+  weekdays: [日, 月, 火, 水, 木, 金, 土]
+  city: ソウル
+  k_lead: 一面
+  k_brief: 要約
+  k_opinion: オピニオン
+  k_index: モデル指数
+  k_index_note: "Artificial Analysis指数の上位10件。価格は入出力の混合、100万トークンあたりの米ドル。"
+  k_index_cols: [順位, モデル, 指数, 価格, 1点当たり]
+  k_prev: 過去の号
+  k_apps: 作っているもの
+  k_digest: ダイジェスト
+  k_more: 全文を読む
+  k_read: 読む
+  k_items: 件
+  k_all_digests: すべてのダイジェスト
+  k_all_apps: 一覧
+  k_in_issue: この号の記事
+  k_tags_in: この号のタグ
+  k_newer: 次の号
+  k_older: 前の号
+  k_translations: 他の言語
+  slop_dek: テーマと立場は人が決め、文章はAIが書きます。
+  news_dek: AIモデル、料金、コーディングエージェントのニュース。出典リンク付き。
+  apps_dek: 公開リポジトリで、実際のリリースがあるものだけを載せています。
+  apps_install: インストール
+  archive_title: アーカイブ
+  tags_title: タグ
+  tag_kicker: タグ
+  count_posts: "%n件"
+  empty: まだ記事がありません。
+  updated: 更新
+  foot: 発行 dainslife · ソウル
+langs:
+  - { code: ko, label: 한국어 }
+  - { code: en, label: English }
+  - { code: ja, label: 日本語 }

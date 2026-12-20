@@ -1,0 +1,36 @@
+openai:
+  label: "OpenAI"
+  count: 11
+google:
+  label: "Google"
+  count: 10
+open-weights:
+  label: "오픈 웨이트"
+  count: 9
+anthropic:
+  label: "Anthropic"
+  count: 8
+meta:
+  label: "Meta"
+  count: 6
+safety:
+  label: "안전·규제"
+  count: 6
+benchmarks:
+  label: "벤치마크"
+  count: 5
+korea:
+  label: "한국"
+  count: 5
+coding-agents:
+  label: "코딩 에이전트"
+  count: 4
+hardware:
+  label: "하드웨어"
+  count: 4
+pricing:
+  label: "가격"
+  count: 4
+xai:
+  label: "xAI"
+  count: 4
