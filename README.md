@@ -28,4 +28,4 @@ python3 -m http.server 8790 -d _site
 
 - Rankings, tags and the apps list are static copies; the refresh scripts of the current repo are not ported.
 - Digest section headings were normalised from `**1. …**` to `## 1. …` so every issue renders the same way.
-- No remote is set; `.github/workflows/deploy.yml` deploys `_site` to Pages if this ever becomes the repository.
+- `.github/workflows/deploy.yml` runs `scripts/check.py`, builds, leak-checks and deploys `_site` to Pages on every push to `main`.
