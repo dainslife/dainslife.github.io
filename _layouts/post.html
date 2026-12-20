@@ -19,7 +19,7 @@ layout: default
     <h1 class="hed hed--art">{{ page.title }}</h1>
     {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
     {%- endif %}
-    <p class="byline"><span>dainslife</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d %H:%M" }} KST</time></p>
+    <p class="byline"><span>{{ page.author | default: "dainslife" }}</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d %H:%M" }} KST</time></p>
   </header>
 
   <div class="art-grid">

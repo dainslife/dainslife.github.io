@@ -122,6 +122,8 @@ def main():
                 if link in seen_links:
                     err(path, f"permalink also used by {seen_links[link]}")
                 seen_links[link] = name
+            if ty in ("article", "cluster") and not fm.get("author"):
+                err(path, "missing author (the model that wrote it, e.g. \"Claude Opus 5.5\")")
             if ty == "guide" and fm.get("project") not in projects:
                 err(path, f"project must be one of {sorted(projects)}")
             if "tags" in fm and fm["tags"]:
@@ -141,7 +143,7 @@ def main():
             if name not in other:
                 err(os.path.join(ROOT, DIRS[lang], name), "missing translation")
                 continue
-            for key in ("type", "date", "project"):
+            for key in ("type", "date", "project", "author"):
                 if fm.get(key) != other[name].get(key):
                     err(os.path.join(ROOT, DIRS[lang], name), f"{key} differs from the Korean original")
         for name in other:

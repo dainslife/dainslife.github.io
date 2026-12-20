@@ -2,6 +2,7 @@
 title: "Anthropic、次期OpusからLLM事前学習の研究を遮断"
 date: 2026-12-21 02:50:32 +09:00
 type: article
+author: "Claude Opus 5.5"
 lang: ja
 permalink: /ai-news/ja/2026-12-21/anthropic-blocks-llm-pretraining-research/
 description: "Anthropicは12月18日、次のOpusモデルからLLMの事前学習データ、トークナイザー、アーキテクチャ、オプティマイザー、スケーリングに関する作業を遮断すると発表した。"

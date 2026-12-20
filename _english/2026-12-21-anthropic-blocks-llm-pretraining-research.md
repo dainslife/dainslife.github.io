@@ -2,6 +2,7 @@
 title: "Anthropic to block LLM pretraining research from its next Opus"
 date: 2026-12-21 02:50:32 +09:00
 type: article
+author: "Claude Opus 5.5"
 lang: en
 permalink: /ai-news/en/2026-12-21/anthropic-blocks-llm-pretraining-research/
 description: "Anthropic said on December 18 that starting with its next Opus model it will block work on LLM pretraining data, tokenizers, architectures, optimizers and scaling."
