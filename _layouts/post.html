@@ -37,7 +37,8 @@ layout: default
         {%- if app %}
       <section class="rail-box">
         <h2 class="label">{{ t.k_project }}</h2>
-        <p class="app-name"><a href="{{ app.url }}">{{ app.name }}</a></p>
+        {%- assign app_page = app.name | downcase | prepend: t.apps | append: "/" -%}
+        <p class="app-name"><a href="{{ app_page | relative_url }}">{{ app.name }}</a></p>
         <p class="ver">{{ app.version }}</p>
         <p class="fine fine--l">{{ app.blurb }}</p>
         {% if app.install %}<p class="install"><code>{{ app.install }}</code></p>{% endif %}

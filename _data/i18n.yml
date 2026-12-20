@@ -54,6 +54,9 @@ ko:
   news_dek: AI 모델, 가격, 코딩 에이전트 뉴스. 출처 링크 포함.
   apps_dek: 공개 저장소이면서 실제 릴리즈가 있는 것만 싣습니다.
   apps_install: 설치
+  apps_repo: 저장소
+  apps_releases: 릴리스
+  apps_guides_h: 이렇게 씁니다
   archive_title: 아카이브
   tags_title: 태그
   tag_kicker: 태그
@@ -111,6 +114,9 @@ en:
   news_dek: "News on AI models, pricing and coding agents, with source links."
   apps_dek: Only public repositories with a real release are listed.
   apps_install: Install
+  apps_repo: Repository
+  apps_releases: Releases
+  apps_guides_h: How to use it
   archive_title: Archive
   tags_title: Tags
   tag_kicker: Tag
@@ -168,6 +174,9 @@ ja:
   news_dek: AIモデル、料金、コーディングエージェントのニュース。出典リンク付き。
   apps_dek: 公開リポジトリで、実際のリリースがあるものだけを載せています。
   apps_install: インストール
+  apps_repo: リポジトリ
+  apps_releases: リリース
+  apps_guides_h: 使い方
   archive_title: アーカイブ
   tags_title: タグ
   tag_kicker: タグ

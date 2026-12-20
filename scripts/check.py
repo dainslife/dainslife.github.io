@@ -122,7 +122,7 @@ def main():
                 if link in seen_links:
                     err(path, f"permalink also used by {seen_links[link]}")
                 seen_links[link] = name
-            if ty in ("article", "cluster") and not fm.get("author"):
+            if ty in ("article", "cluster", "guide") and not fm.get("author"):
                 err(path, "missing author (the model that wrote it, e.g. \"Claude Opus 5.5\")")
             if ty == "guide" and fm.get("project") not in projects:
                 err(path, f"project must be one of {sorted(projects)}")

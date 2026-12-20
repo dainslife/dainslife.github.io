@@ -5,6 +5,9 @@
   {%- assign m = site.posts | where_exp: "d", "d.path contains fname" | first -%}{%- if m -%}{%- assign alt_ko = m.url -%}{%- endif -%}
   {%- assign m = site.english | where_exp: "d", "d.path contains fname" | first -%}{%- if m -%}{%- assign alt_en = m.url -%}{%- endif -%}
   {%- assign m = site.japanese | where_exp: "d", "d.path contains fname" | first -%}{%- if m -%}{%- assign alt_ja = m.url -%}{%- endif -%}
+{%- elsif page.project and page.layout == "project" -%}
+  {%- assign pslug = page.project | downcase | append: "/" -%}
+  {%- assign alt_ko = site.data.i18n.ko.apps | append: pslug -%}{%- assign alt_en = site.data.i18n.en.apps | append: pslug -%}{%- assign alt_ja = site.data.i18n.ja.apps | append: pslug -%}
 {%- elsif page.key -%}
   {%- assign alt_ko = site.data.i18n.ko[page.key] -%}{%- assign alt_en = site.data.i18n.en[page.key] -%}{%- assign alt_ja = site.data.i18n.ja[page.key] -%}
 {%- elsif page.tag -%}

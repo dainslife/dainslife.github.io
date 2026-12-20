@@ -263,6 +263,9 @@ html[lang="en"] .prose { line-height: 1.62; }
 .prose li { position: relative; padding: 0 0 .9em 18px; margin-bottom: .9em; border-bottom: 1px solid var(--hair); }
 .prose li:last-child { border-bottom: 0; margin-bottom: 0; }
 .prose li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; background: var(--ink); }
+.prose ol { counter-reset: step; }
+.prose ol > li { counter-increment: step; padding-left: 26px; }
+.prose ol > li::before { content: counter(step) "."; top: 0; width: auto; height: auto; background: none; font: 700 .95em/inherit var(--sans); color: var(--accent); }
 .prose blockquote { margin: 1.4em 0; padding: 0 0 0 18px; border-left: 3px solid var(--accent); font-style: italic; color: var(--ink-2); }
 html[lang="ko"] .prose blockquote, html[lang="ja"] .prose blockquote { font-style: normal; }
 .prose code { font: 500 .85em var(--mono); background: var(--paper-2); padding: .1em .35em; }
@@ -327,6 +330,15 @@ html[lang="ko"] .prose blockquote, html[lang="ja"] .prose blockquote { font-styl
   .mast-util, .sections, .rail, .colophon nav, .skip { display: none; }
 }
 .brief-sub { margin: 18px 0 10px; padding-top: 8px; border-top: 1px solid var(--rule); font: 700 12px var(--sans); color: var(--muted); letter-spacing: .03em; }
+/* project page */
+.proj-guides { margin-top: 0; }
+.art-head--proj { margin-bottom: 0; }
+.pg-list { list-style: none; margin: 0; padding: 0; }
+.pg-list li { padding: 18px 0; border-bottom: 1px solid var(--hair); }
+.pg-list .hed { margin: 0; }
+.pg-list p { margin: 6px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+.proj-links { list-style: none; margin: 14px 0 0; padding: 0; font: 600 13px/1.4 var(--sans); }
+.proj-links li { padding: 7px 0; border-top: 1px solid var(--hair); }
 .guides { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--hair); }
 .guides li { padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 16px; font-weight: 600; }
 .guides .kicker { display: block; margin: 0 0 2px; font-size: 11px; }

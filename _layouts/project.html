@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{%- include ctx.html -%}
+{%- comment -%} One project from _data/make*.yml, with its guides. Page front matter: project (exact name). {%- endcomment -%}
+{%- assign app = make | where: "name", page.project | first -%}
+{%- assign gs = guides | where: "project", page.project -%}
+<article class="article project">
+  <header class="art-head art-head--proj">
+    <p class="kicker"><a href="{{ t.apps | relative_url }}">{{ t.n_apps }}</a> <span>{{ t.k_project }}</span></p>
+    <h1 class="hed hed--art">{{ app.name }}</h1>
+    <p class="dek">{{ app.blurb }}</p>
+  </header>
+  <div class="art-grid">
+  <div>
+    <section class="proj-guides" aria-labelledby="pg-h">
+      <h2 class="label" id="pg-h">{{ t.apps_guides_h }}</h2>
+      <ul class="pg-list">
+      {%- for g in gs %}
+        <li>
+          <h3 class="hed hed--m"><a href="{{ g.url | relative_url }}">{{ g.title }}</a></h3>
+          {% if g.description %}<p>{{ g.description }}</p>{% endif %}
+        </li>
+      {%- endfor %}
+      </ul>
+    </section>
+    {{ content }}
+  </div>
+  <aside class="rail">
+    <section class="rail-box">
+      <h2 class="label">{{ t.k_project }}</h2>
+      <p class="ver">{{ app.version }}</p>
+      {% if app.note %}<p class="fine fine--l">{{ app.note }}</p>{% endif %}
+      {% if app.install %}<p class="install"><span>{{ t.apps_install }}</span><code>{{ app.install }}</code></p>{% endif %}
+      <ul class="proj-links">
+        <li><a href="{{ app.url }}">{{ t.apps_repo }} ↗</a></li>
+        <li><a href="{{ app.url }}/releases">{{ t.apps_releases }} ↗</a></li>
+      </ul>
+    </section>
+    <p class="more"><a href="{{ t.apps | relative_url }}">{{ t.k_all_apps }} <span aria-hidden="true">→</span></a></p>
+  </aside>
+  </div>
+</article>
