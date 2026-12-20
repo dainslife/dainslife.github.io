@@ -1,0 +1,24 @@
+---
+layout: null
+sitemap: false
+---
+{%- comment -%}
+  Own sitemap (replaces jekyll-sitemap's): leaves out redirects, the 404 page and tag pages with no stories.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+{%- assign all_docs = site.posts | concat: site.english | concat: site.japanese -%}
+{%- for d in all_docs %}{% if d.sitemap == false %}{% continue %}{% endif %}
+  <url><loc>{{ d.url | absolute_url }}</loc><lastmod>{{ d.last_modified_at | default: d.date | date_to_xmlschema }}</lastmod></url>
+{%- endfor %}
+{%- for p in site.html_pages %}
+  {%- if p.sitemap == false -%}{%- continue -%}{%- endif -%}
+  {%- if p.tag -%}
+    {%- assign pl = p.lang | default: site.lang -%}
+    {%- if pl == 'en' -%}{%- assign pool = site.english -%}{%- elsif pl == 'ja' -%}{%- assign pool = site.japanese -%}{%- else -%}{%- assign pool = site.posts -%}{%- endif -%}
+    {%- assign tn = pool | where_exp: "d", "d.tags contains p.tag" | size -%}
+    {%- if tn == 0 -%}{%- continue -%}{%- endif -%}
+  {%- endif %}
+  <url><loc>{{ p.url | absolute_url }}</loc></url>
+{%- endfor %}
+</urlset>
