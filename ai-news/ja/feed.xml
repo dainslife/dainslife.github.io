@@ -13,7 +13,8 @@ lang: ja
   <id>{{ '/ai-news/ja/feed.xml' | absolute_url }}</id>
   <title type="text">dainslife — AIニュース</title>
   <subtitle>AIモデル、料金、コーディングエージェントのニュース。出典リンク付き。</subtitle>
-{%- assign docs = site.japanese | sort: 'date' | reverse %}
+{%- assign docs0 = site.japanese | sort: 'date' | reverse %}
+{%- assign docs = docs0 | where_exp: "d", "d.category != 'human-slop'" %}
 {%- for post in docs limit: 30 %}
   <entry xml:lang="ja">
     <title type="text">{{ post.title | xml_escape }}</title>

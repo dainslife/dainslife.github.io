@@ -5,7 +5,6 @@ key: apps
 section: apps
 permalink: /apps/
 title: "만드는 것"
-dek: "공개 저장소이면서 실제 릴리즈가 있는 것만 싣습니다."
 ---
 {%- include ctx.html -%}
 <ul class="applist">

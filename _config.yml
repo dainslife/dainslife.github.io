@@ -12,12 +12,8 @@ kramdown:
   input: GFM
   hard_wrap: false
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
-feed:
-  path: ai-news/feed.xml
-  posts_limit: 30
 collections:
   english:
     output: true

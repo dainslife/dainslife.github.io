@@ -5,7 +5,6 @@ key: apps
 section: apps
 permalink: /en/apps/
 title: "Things I make"
-dek: "Only public repositories with a real release are listed."
 ---
 {%- include ctx.html -%}
 <ul class="applist">
