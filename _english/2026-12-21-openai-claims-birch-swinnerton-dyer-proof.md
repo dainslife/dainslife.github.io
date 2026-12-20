@@ -13,13 +13,13 @@ OpenAI says it has solved the Birch and Swinnerton-Dyer conjecture (BSD), one of
 
 ## Background
 
-The Verge reported on December 20, 2026 that the news came from an X post by OpenAI scientist Dan Roberts, who said the company had made a "millennial update" to its online repository of mathematics results. ⚠️ We could not open the X post itself, so this account rests on The Verge's reporting alone. The claim comes after OpenAI's September claim on the Navier-Stokes problem and a November claim by Anthropic mathematician Levent Alpöge to have solved the Riemann hypothesis with Claude. The Verge reports that mathematicians it spoke to generally regard the earlier results as holding up.
+The Verge reported on December 20, 2026 that the news came from an X post by OpenAI scientist Dan Roberts, who said the company had made a "millennial update" to its online repository of mathematics results. ⚠️ The X post itself could not be accessed, so this account rests on The Verge's reporting alone. The claim comes after OpenAI's September claim on the Navier-Stokes problem and a November claim by Anthropic mathematician Levent Alpöge to have solved the Riemann hypothesis with Claude. The Verge reports that mathematicians it spoke to generally regard the earlier results as holding up.
 
 ## The evidence
 
-An alphaXiv page mirroring the manuscript's abstract (marked as submitted on December 19, 2026) states that for every elliptic curve E over the rationals, the rank of E(Q) equals the order of vanishing of L(E,s) at s=1. The page says this rank equality is the problem posed in the official Millennium Prize statement written by Andrew Wiles. A stronger formula for the leading coefficient is listed separately as a "refinement." In the material I could read, I did not find a statement that this formula is also proven.
+An alphaXiv page mirroring the manuscript's abstract (marked as submitted on December 19, 2026) states that for every elliptic curve E over the rationals, the rank of E(Q) equals the order of vanishing of L(E,s) at s=1. The page says this rank equality is the problem posed in the official Millennium Prize statement written by Andrew Wiles. A stronger formula for the leading coefficient is listed separately as a "refinement." The abstract does not state that this formula is also proven.
 
-The Verge reports that the manuscript runs 900 pages, credits an unnamed internal OpenAI model, and includes a computational proof written in Lean. A Lean proof can be checked by a computer without following the underlying reasoning. The alphaXiv page carries a "Formalized in Lean" tag and a download link for the Lean source. However, the README and preprints listing of the openai/math repository that I opened did not show this manuscript.
+The Verge reports that the manuscript runs 900 pages, credits an unnamed internal OpenAI model, and includes a computational proof written in Lean. A Lean proof can be checked by a computer without following the underlying reasoning. The alphaXiv page carries a "Formalized in Lean" tag and a download link for the Lean source. However, the README and preprints listing of the openai/math repository do not show this manuscript.
 
 ## Why it matters
 
@@ -30,14 +30,14 @@ Under the Clay rules (2018 revision), the institute does not accept direct submi
 ## Limits and objections
 
 - The claim is unverified. Even with a 900-page manuscript and a Lean proof, experts will need to check whether the Lean code actually encodes the statement the manuscript claims to prove.
-- Independent sourcing is thin. The only independent news report I opened is The Verge. alphaXiv mirrors the abstract. I did not find any assessment from a mathematician outside OpenAI.
+- Independent sourcing is thin. The only independent news report found is The Verge. alphaXiv mirrors the abstract. No assessment from a mathematician outside OpenAI has been found.
 - The announcement drew criticism. The Verge reports that it came without a press release or detailed write-up, and that mathematicians have criticized how AI labs announce mathematical results.
 - Verification of the earlier claims does not automatically carry over to this one.
 
 ## What we don't know yet
 
 - Whether the leading-coefficient formula is proven as well.
-- The body of the 900-page manuscript. I opened only the abstract page.
+- The body of the 900-page manuscript, which is not available in the sources cited.
 - The exact wording of the X post.
 - Any verdict from outside mathematicians, and the Clay Institute's position.
 
@@ -46,4 +46,3 @@ Under the Clay rules (2018 revision), the institute does not accept direct submi
 - [openai/math (GitHub)](https://github.com/openai/math), OpenAI's repository of mathematics results. README and preprints listing checked; the manuscript was not found there
 - [OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics (The Verge)](https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem), Robert Hart, December 20, 2026
 - [Rules for the Millennium Prize Problems (Clay Mathematics Institute)](https://www.claymath.org/millennium-problems/rules/), 2018 revision
-- [OpenAI researcher's X post](https://x.com/danintheory/status/2134458685774876774), not readable (JavaScript-disabled block page)
