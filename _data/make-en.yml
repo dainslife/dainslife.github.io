@@ -1,5 +1,9 @@
 # English wording for the "Making" module beside English digests.
 # Same apps, order, versions and rule as the hub; Korean lives in _data/make.yml.
+- name: LoopPointer
+  version: v0.1.0
+  url: https://github.com/dainslife/LoopPointer
+  blurb: "A free menu bar app that joins the outer edges of two monitors on a Mac: push the cursor off the right edge and it comes back on the left. Written in Swift, no Accessibility permission needed."
 - name: organize-gui
   version: v0.11.0
   url: https://github.com/dainslife/organize-gui

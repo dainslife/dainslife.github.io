@@ -1,4 +1,8 @@
 # 「作っているもの」モジュール（日本語）。make.yml と同じアプリ・同じ順序の手動ミラー。
+- name: LoopPointer
+  version: v0.1.0
+  url: https://github.com/dainslife/LoopPointer
+  blurb: "Macのデュアルディスプレイの外側の両端をつなぎ、マウスカーソルが右端を越えると左端から出てくるようにする無料のメニューバーアプリ。Swift製で、アクセシビリティの許可は不要。"
 - name: organize-gui
   version: v0.11.0
   url: https://github.com/dainslife/organize-gui
